@@ -13,6 +13,14 @@ bun run dev
 
 Open [localhost:3000](http://localhost:3000). The website renders the catalogue directly from `lib/blueprints.ts`; it does not require SQLite or a client-side catalogue fetch.
 
+## Vercel deployment
+
+Connect `nutstick/motion-blueprint` in the existing Vercel project's **Settings → Git** (or import the repository as a new project). Use the repository root (`.`) and `main` as the production branch. `vercel.json` selects Next.js, installs dependencies from the committed Bun lockfile, and runs the production build. Leave the output directory at the framework default.
+
+The website needs no environment variables or database. `.vercel/` remains local and ignored; Git integration is configured in Vercel, not stored in this repository. The current MCP server is local-only and is not deployed as a remote endpoint by this configuration.
+
+The build includes saved-motion verification. The earlier cloud build failed with a `favorite-burst` source-hash mismatch; this needs to be resolved before a successful deployment. Do not disable the check to deploy.
+
 ## Code coverage
 
 All 20 studies have pattern-specific implementations across HTML/CSS, SCSS, React Motion, shadcn, and React Native Reanimated. One interactive inspector runs the HTML example and loads a saved, representative motion take immediately. Each timeline row identifies an animated element and its properties. Replay, slow playback, and scrubbing use the saved keyframes without repeating the action. Live interaction updates the playhead without rediscovering or measuring tracks. Select a row to see its duration, delay, and easing. Pointer-dependent effects use a representative gesture for inspection while the live example remains responsive to real input. SCSS tabs contain styles and use the HTML tab’s markup and event handling.
