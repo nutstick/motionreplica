@@ -1,0 +1,31 @@
+/* Evaluate on /blueprints/signal-toast. */
+(async () => {
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const assert = (value, message) => { if (!value) throw new Error(message); };
+  [...document.querySelectorAll('button')].find(button => button.textContent === 'Reset demo').click();
+  await wait(250);
+  const doc = document.querySelector('iframe').contentDocument;
+  const button = doc.querySelector('#publish');
+  const toast = doc.querySelector('.signal-toast');
+  const before = button.getBoundingClientRect();
+  button.click(); await wait(80);
+  assert(!toast.hidden && Number(doc.defaultView.getComputedStyle(toast).opacity) > 0, 'Toast enters');
+  await wait(300);
+  const during = button.getBoundingClientRect();
+  assert(before.x === during.x && before.y === during.y, 'Publishing must not shift the button');
+  assert(Number(doc.defaultView.getComputedStyle(toast).opacity) === 1, 'Toast holds visibly');
+  await wait(1750);
+  const leaving = Number(doc.defaultView.getComputedStyle(toast).opacity);
+  assert(leaving > 0 && leaving < 1, 'Toast fades out before hiding');
+  await wait(400);
+  assert(toast.hidden, 'Toast hides after exit');
+  button.click(); await wait(500); button.click(); await wait(2100);
+  assert(!toast.hidden && doc.querySelectorAll('.signal-toast').length === 1, 'Repeat publishes restart one toast');
+  await wait(400); assert(toast.hidden, 'Restarted toast completes');
+  const slider = document.querySelector('.captured-seek input');
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(slider, '500');
+  slider.dispatchEvent(new Event('input', { bubbles: true })); await wait(80);
+  assert(!toast.hidden && Number(doc.defaultView.getComputedStyle(toast).opacity) === 1, 'Saved motion scrubs the visible hold');
+  assert(document.documentElement.scrollWidth <= innerWidth, 'No horizontal overflow');
+  return { passed: true, enterHoldExit: true, stableButton: true, repeatPublish: true, savedReplay: true };
+})();

@@ -1,0 +1,40 @@
+/* Evaluate on /blueprints/map-detail-sheet with agent-browser eval --stdin. */
+(async () => {
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const reset = [...document.querySelectorAll('button')].find(button => button.textContent === 'Reset demo');
+  reset.click(); await wait(200);
+  const doc = document.querySelector('iframe').contentDocument;
+  const view = doc.defaultView;
+  const trigger = doc.querySelector('.map-trigger');
+  const sheet = doc.querySelector('.detail-sheet');
+  const close = sheet.querySelector('.sheet-close');
+  const y = () => new DOMMatrix(view.getComputedStyle(sheet).transform).m42;
+  assert(sheet.hidden, 'Sheet starts hidden');
+  assert(!document.querySelector('.capture-play').disabled, 'Inspection is ready before opening');
+  trigger.click(); await wait(80);
+  assert(!sheet.hidden && y() > 0, 'Entrance must animate');
+  await wait(420);
+  assert(y() === 0 && !sheet.inert, 'Open sheet settles and is interactive');
+  close.click(); await wait(80);
+  assert(!sheet.hidden && sheet.inert && y() > 0, 'Exit must remain visible while sliding and stop accepting focus');
+  assert(doc.activeElement === trigger, 'Closing returns focus to the pin');
+  trigger.click(); await wait(450);
+  assert(!sheet.hidden && y() === 0 && trigger.getAttribute('aria-expanded') === 'true', 'Reopening during exit must settle correctly');
+  sheet.dispatchEvent(new view.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await wait(450);
+  assert(sheet.hidden && doc.activeElement === trigger, 'Escape closes and returns focus');
+  trigger.click(); await wait(450);
+  close.click(); await wait(450);
+  assert(sheet.hidden, 'Exit hides the sheet after it finishes');
+  // Explicit inspector playback must not change the live disclosure state.
+  const slider = document.querySelector('.captured-seek input');
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(slider, '500');
+  slider.dispatchEvent(new Event('input', { bubbles: true })); await wait(100);
+  assert(!sheet.hidden && y() > 0, 'Saved motion can scrub before a new interaction');
+  assert(trigger.getAttribute('aria-expanded') === 'false', 'Scrubbing must not open the actual disclosure');
+  trigger.click(); await wait(450);
+  assert(!sheet.hidden && y() === 0 && !sheet.inert, 'Live interaction works after scrubbing');
+  assert(document.documentElement.scrollWidth <= innerWidth, 'Page fits viewport');
+  return { passed: true, entrance: true, exit: true, interruptedExit: true, escape: true, focusRestored: true, scrubThenInteract: true };
+})();

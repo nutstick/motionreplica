@@ -1,0 +1,37 @@
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import './globals.css';
+
+export const metadata: Metadata = {
+  title: 'Motion Blueprint | Reusable interface motion',
+  description:
+    'Interactive motion blueprints with implementation code, motion-design reasoning, agent prompts, and MCP access.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#141417',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  const themeBootstrap = `(() => {
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      const saved = localStorage.getItem('motion-blueprint-theme');
+      if (saved === 'light' || saved === 'dark') theme = saved;
+    } catch {}
+    document.documentElement.dataset.theme = theme;
+  })();`;
+
+  return (
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}

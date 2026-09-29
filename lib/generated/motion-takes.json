@@ -1,0 +1,1621 @@
+{
+  "weightless-toggle": {
+    "sourceHash": "24b27b9751b18317a781a71ea06061396ea716738f1459e71ef67f9978278274",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 240,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "Track",
+        "frames": [
+          {
+            "backgroundColor": "var(--stage-muted)",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0
+          },
+          {
+            "backgroundColor": "var(--stage-brand)",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "backgroundColor"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 240,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "effectEasing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "element": "Thumb",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translateX(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translateX(24px)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)"
+      }
+    ]
+  },
+  "map-detail-sheet": {
+    "sourceHash": "93cedb9f99c1a29c5a50033eea233807d22ff6710a366c0d9c2109019144b502",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 420,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "detail sheet",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateY(100%)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateY(0px)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > section:nth-of-type(1)"
+      }
+    ]
+  },
+  "signal-toast": {
+    "sourceHash": "300e7b99dba5f0c57e0143a356c140a5be1312c93ed36551e8501b683c487368",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 2400,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "signal toast",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(16px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0.08333299999999999,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.4, 0, 1, 1)",
+            "offset": 0.833333,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(12px)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1)"
+      }
+    ]
+  },
+  "menu-close": {
+    "sourceHash": "b1658af151fccd4e289d8d7e3c23559257d4fecf007749e6b9f956566cb82656",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "span",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translateY(-7px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "rotate(45deg)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 180,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "span",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(2)"
+      },
+      {
+        "delay": 0,
+        "duration": 220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "span",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "none"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "scaleX(0)"
+          }
+        ],
+        "id": 2,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(2)"
+      },
+      {
+        "delay": 0,
+        "duration": 220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "span",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translateY(7px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "rotate(-45deg)"
+          }
+        ],
+        "id": 3,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(3)"
+      }
+    ]
+  },
+  "arrow-checkmark": {
+    "sourceHash": "a8fd35936cd27d4c1667d800a189fe329cd0e60dccc1f5e9f60ec36705e74c40",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 260,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "path",
+        "frames": [
+          {
+            "composite": "auto",
+            "d": "path(\"M 5 12 L 19 12 M 13 6 L 19 12 L 13 18\")",
+            "easing": "linear",
+            "offset": null
+          },
+          {
+            "composite": "auto",
+            "d": "path(\"M 5 12 L 10 17 M 10 17 L 19 7 L 19 7\")",
+            "easing": "linear",
+            "offset": null
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "d"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > path:nth-of-type(1)"
+      }
+    ]
+  },
+  "play-pause": {
+    "sourceHash": "b19ad6d4f2db28883cb574f9173ee98b5d611adde43be810b42b38ae56c4252f",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "effectEasing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "element": "path",
+        "frames": [
+          {
+            "composite": "auto",
+            "d": "path(\"M 7 4 L 12 7 L 12 17 L 7 20 Z\")",
+            "easing": "linear",
+            "offset": null
+          },
+          {
+            "composite": "auto",
+            "d": "path(\"M 6 4 L 10 4 L 10 20 L 6 20 Z\")",
+            "easing": "linear",
+            "offset": null
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "d"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > path:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "effectEasing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "element": "path",
+        "frames": [
+          {
+            "composite": "auto",
+            "d": "path(\"M 12 7 L 20 12 L 20 12 L 12 17 Z\")",
+            "easing": "linear",
+            "offset": null
+          },
+          {
+            "composite": "auto",
+            "d": "path(\"M 14 4 L 18 4 L 18 20 L 14 20 Z\")",
+            "easing": "linear",
+            "offset": null
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "d"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > path:nth-of-type(2)"
+      }
+    ]
+  },
+  "plus-close": {
+    "sourceHash": "8cd50d6a4263125b91526460356811524686f0bfe57b01b4ef448d221fd5ed0e",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 200,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "plus close bar",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translate(-50%, -50%) rotate(0deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translate(-50%, -50%) rotate(45deg)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 200,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "plus close bar",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translate(-50%, -50%) rotate(90deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translate(-50%, -50%) rotate(-45deg)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(2)"
+      }
+    ]
+  },
+  "sun-moon": {
+    "sourceHash": "c9b7939a1e7ae5fd1a40ba2922fe1344123543d460cc465ffb06ff0a82ddaea2",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 360,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "theme demo",
+        "frames": [
+          {
+            "backgroundColor": "rgb(244, 246, 249)",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0
+          },
+          {
+            "backgroundColor": "rgb(25, 34, 47)",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "backgroundColor"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 360,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "theme demo",
+        "frames": [
+          {
+            "color": "rgb(32, 37, 45)",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0
+          },
+          {
+            "color": "rgb(244, 246, 249)",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "color"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 300,
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "effectEasing": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "element": "theme cutout",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "none"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translate(-7px, 7px)"
+          }
+        ],
+        "id": 2,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1) > svg:nth-of-type(1) > defs:nth-of-type(1) > mask:nth-of-type(1) > circle:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 160,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "theme rays",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0"
+          }
+        ],
+        "id": 3,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1) > svg:nth-of-type(1) > path:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 160,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "theme rays",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "none"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "scale(0.6) rotate(45deg)"
+          }
+        ],
+        "id": 4,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1) > svg:nth-of-type(1) > path:nth-of-type(1)"
+      }
+    ]
+  },
+  "bookmark-outline-filled": {
+    "sourceHash": "7e13b1b2c963a3826aa46c83c157829f5bd394b6e351c359277f5dc8ed55820c",
+    "tracks": [
+      {
+        "delay": 90,
+        "duration": 150,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "effectEasing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "element": "selection fill",
+        "frames": [
+          {
+            "clipPath": "inset(0px 0px 100%)",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0
+          },
+          {
+            "clipPath": "inset(0px)",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "clipPath"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > path:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 240,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "svg",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "transform": "scale(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.35,
+            "transform": "scale(1.08)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "transform": "scale(1)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1)"
+      }
+    ]
+  },
+  "button-press-and-release": {
+    "sourceHash": "484e0f2cb020d6b99795caa19d30ea2c401bfeb89c312487444a61499ef0f31f",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 140,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "press button",
+        "frames": [
+          {
+            "boxShadow": "rgb(18, 60, 125) 0px 3px 0px 0px",
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0
+          },
+          {
+            "boxShadow": "rgb(18, 60, 125) 0px 1px 0px 0px",
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.5
+          },
+          {
+            "boxShadow": "rgb(18, 60, 125) 0px 3px 0px 0px",
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "boxShadow"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1)",
+        "textContent": "Continue"
+      },
+      {
+        "delay": 0,
+        "duration": 140,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "press button",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.5,
+            "transform": "translateY(2px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "transform": "translateY(0px)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1)",
+        "textContent": "Continue"
+      }
+    ]
+  },
+  "segmented-control-indicator": {
+    "sourceHash": "29fa8402da73b3f0cc2aaf91d08cb93fd0727bd39f5aea4dffde2bd535722f6f",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 300,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Selection indicator",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(0%) scaleX(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(50%) scaleX(1.25)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(100%) scaleX(1)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)"
+      }
+    ]
+  },
+  "inline-validation-shake": {
+    "sourceHash": "b77620d41246c0d202229d14f4f7bb3b23206c8540224b8b2a3ed63fa60cdfcf",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 320,
+        "easing": "linear",
+        "effectEasing": "linear",
+        "element": "input",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(-6px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(5px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(-3px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(2px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "transform": "translateX(0px)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > form:nth-of-type(1) > input:nth-of-type(1)"
+      }
+    ]
+  },
+  "checkbox-path-draw": {
+    "sourceHash": "aec2075a87fc2b571594a0813f1d6cfd943a010842afec74c4d8a60db70f5fbf",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 80,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "selection box",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "fill": "rgb(255, 255, 255)",
+            "offset": 0
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "fill": "rgb(0, 0, 0)",
+            "offset": 1
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "fill"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > rect:nth-of-type(1)"
+      },
+      {
+        "delay": 80,
+        "duration": 140,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "selection check",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "strokeDashoffset": "1px"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "strokeDashoffset": "0px"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "strokeDashoffset"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > path:nth-of-type(1)"
+      }
+    ]
+  },
+  "favorite-burst": {
+    "sourceHash": "1aa133c2c470972c8c8fdba6f00eaa38ab7eb847a94bd979d03cea2926074efc",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 130,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "selection heart",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "fill": "rgba(0, 0, 0, 0)",
+            "offset": 0
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "fill": "rgb(0, 0, 0)",
+            "offset": 1
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "fill"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > path:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 420,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "svg",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "transform": "scale(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.35,
+            "transform": "scale(1.2)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "transform": "scale(1)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 420,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "selection particle",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.3,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.31,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translate(15px)"
+          }
+        ],
+        "id": 2,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > circle:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 420,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "selection particle",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.3,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.31,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translate(7.5px, 12.9904px)"
+          }
+        ],
+        "id": 3,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > circle:nth-of-type(2)"
+      },
+      {
+        "delay": 0,
+        "duration": 420,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "selection particle",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.3,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.31,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translate(-7.5px, 12.9904px)"
+          }
+        ],
+        "id": 4,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > circle:nth-of-type(3)"
+      },
+      {
+        "delay": 0,
+        "duration": 420,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "selection particle",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.3,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.31,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translate(-15px, 1.83697e-15px)"
+          }
+        ],
+        "id": 5,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > circle:nth-of-type(4)"
+      },
+      {
+        "delay": 0,
+        "duration": 420,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "selection particle",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.3,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.31,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translate(-7.5px, -12.9904px)"
+          }
+        ],
+        "id": 6,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > circle:nth-of-type(5)"
+      },
+      {
+        "delay": 0,
+        "duration": 420,
+        "easing": "ease-out",
+        "effectEasing": "linear",
+        "element": "selection particle",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.3,
+            "opacity": "0",
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 0.31,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translate(7.5px, -12.9904px)"
+          }
+        ],
+        "id": 7,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > svg:nth-of-type(1) > circle:nth-of-type(6)"
+      }
+    ]
+  },
+  "pointer-origin-ripple": {
+    "sourceHash": "fd1daf1b5c96a004427aa43c09aa4702b7793c558806b34ac11e930eabf1dd13",
+    "tracks": [
+      {
+        "create": {
+          "html": "<span class=\"ripple\" aria-hidden=\"true\" style=\"width: 229.539px; height: 229.539px; left: -61.7693px; top: -92.7693px;\"></span>",
+          "parent": "main > button:nth-of-type(1)"
+        },
+        "delay": 0,
+        "duration": 420,
+        "easing": "cubic-bezier(0, 0, 0.2, 1)",
+        "effectEasing": "linear",
+        "element": "ripple",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0, 0, 0.2, 1)",
+            "offset": 0,
+            "opacity": "1",
+            "transform": "scale(0)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0, 0, 0.2, 1)",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "scale(1)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform",
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > button:nth-of-type(1) > span:nth-of-type(1)"
+      }
+    ]
+  },
+  "count-change-flip": {
+    "sourceHash": "8887da2db5c7b88525adaefdc599eb4319b528703b49eaaf701672c6045228bb",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 120,
+        "easing": "ease-in",
+        "effectEasing": "ease-in",
+        "element": "count old",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "opacity": "1",
+            "transform": "rotateX(0deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "opacity": "0",
+            "transform": "translateY(10px) rotateX(-88deg)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "textContent": "12"
+      },
+      {
+        "delay": 100,
+        "duration": 160,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "count current",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "opacity": "0",
+            "transform": "translateY(-18px) rotateX(88deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": null,
+            "opacity": "1",
+            "transform": "rotateX(0deg)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "textContent": "13"
+      }
+    ]
+  },
+  "copy-confirmation": {
+    "sourceHash": "0f879b23cfbf50e5346f3a012150dabfb3a50fdd051ca0c9eb8e3df43ee7ddad",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 260,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "copy pages",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1) > svg:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 260,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "copy pages",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "none"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translateY(-4px)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1) > svg:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 260,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "copy check",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "0"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "1"
+          }
+        ],
+        "id": 2,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1) > svg:nth-of-type(2)"
+      },
+      {
+        "delay": 0,
+        "duration": 260,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "copy check",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translateY(4px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "none"
+          }
+        ],
+        "id": 3,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1) > svg:nth-of-type(2)"
+      }
+    ]
+  },
+  "drag-handle-pickup": {
+    "sourceHash": "3cde52c7222beba0a59f5891680007ae286c65a951d3f127e4603870bac0a086",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 180,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "pickup row",
+        "frames": [
+          {
+            "boxShadow": "none",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0
+          },
+          {
+            "boxShadow": "rgba(0, 0, 0, 0.133) 0px 4px 8px 0px",
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "boxShadow"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2)"
+      },
+      {
+        "delay": 0,
+        "duration": 180,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "pickup row",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "scale": "none"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "scale": "1.02"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "scale"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2)"
+      }
+    ]
+  },
+  "swipe-action-reveal": {
+    "sourceHash": "6f603a84d80f88fabb455950d750aaf3efed64d4989302624f6acabe1a583a40",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 240,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "swipe row",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "none"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translateX(-88px)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)"
+      }
+    ]
+  },
+  "magnetic-cta": {
+    "sourceHash": "f3c8a0d384de038b7a4717a99827c2ea22cd83c535e541620aac0ee6ee00a70a",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 160,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "effectEasing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "element": "magnet control",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translate(10px, -10px)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > span:nth-of-type(1) > button:nth-of-type(1)"
+      },
+      {
+        "delay": 0,
+        "duration": 160,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "effectEasing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "element": "span",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translate(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translate(-2px, 2px)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > span:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+        "textContent": "Explore"
+      }
+    ]
+  }
+}

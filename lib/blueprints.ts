@@ -1,0 +1,479 @@
+import { toastCode } from './implementations/toast';
+import savedMotionTakes from './generated/motion-takes.json';
+import type { MotionTake } from './motion-take';
+import { validationCode } from './implementations/validation';
+import { pickupCode, swipeCode } from './implementations/drag';
+import { sheetCode } from './implementations/layout';
+import { tabsCode } from './implementations/navigation';
+import { themeCode } from './implementations/theme';
+import {
+  magneticCode,
+  rippleCode,
+} from './implementations/pointer';
+import { selectionCode } from './implementations/selection';
+import { morphIconCode } from './implementations/icons';
+import { pressCode, copyCode } from './implementations/buttons';
+import { countCode } from './implementations/text';
+import { toggleCode, menuCode } from './implementations/controls';
+import { motionLibraryStudies } from '../studies.js';
+
+export const codeTargets = [
+  'html-css',
+  'scss',
+  'shadcn',
+  'react-motion',
+  'react-native',
+] as const;
+export type CodeTarget = (typeof codeTargets)[number];
+
+export type BlueprintSeed = {
+  title: string;
+  category: string;
+  tags: string;
+  timing: string;
+  preview: string;
+  from: string;
+  to: string;
+  trigger: string;
+  frames: string;
+  easing: string;
+  description: string;
+};
+
+export type MotionBreakdown = {
+  intent: string;
+  phases: string[];
+  movingElements: string[];
+  animatedProperties: string[];
+  durationRationale: string;
+  easingRationale: string;
+  implementationNotes: string[];
+  avoid: string[];
+  reducedMotion: string;
+  accessibility: string[];
+};
+
+export type TokenEstimate = {
+  basis: string;
+  prompt: number;
+  sourceByTarget: Record<CodeTarget, number>;
+};
+
+export type MotionBlueprint = BlueprintSeed & {
+  slug: string;
+  breakdown: MotionBreakdown;
+  prompt: string;
+  code: Record<CodeTarget, string>;
+  tokenEstimate: TokenEstimate;
+  implementationKind: 'specific';
+  motion: MotionTake;
+};
+
+const featuredBlueprints: BlueprintSeed[] = [
+  {
+    title: 'Weightless toggle',
+    category: 'Interaction',
+    tags: 'interaction toggle feedback',
+    timing: '240ms',
+    preview: 'toggle',
+    from: 'off',
+    to: 'on',
+    trigger: 'A binary preference changes immediately.',
+    frames:
+      'Rest: knob rests left. 0–160ms: it crosses the track. 160–240ms: it settles on the far edge as the track changes colour.',
+    easing: 'cubic-bezier(.4, 0, .2, 1)',
+    description:
+      'A firm toggle with a deliberate settle. The distance is short and the state change is unmissable.',
+  },
+  {
+    title: 'Map detail sheet',
+    category: 'Navigation',
+    tags: 'navigation sheet mobile',
+    timing: '420ms',
+    preview: 'sheet',
+    from: 'map',
+    to: 'sheet open',
+    trigger: 'A map pin is selected.',
+    frames:
+      'Rest: map stays visible. 0–300ms: sheet rises from the bottom. 300–420ms: it settles with the route still legible. Closing reverses the slide over 420ms before the sheet is hidden.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description:
+      'A bottom sheet rises far enough to feel intentional while leaving the route behind it legible.',
+  },
+  {
+    title: 'Signal toast',
+    category: 'Interaction',
+    tags: 'feedback toast interaction',
+    timing: '2.4s',
+    preview: 'toast',
+    from: 'hidden',
+    to: 'visible',
+    trigger: 'A project publish succeeds.',
+    frames:
+      '0–200ms: toast rises into view. 200–2000ms: it remains readable. 2000–2400ms: it departs without blocking work.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description:
+      'Confirmation enters from the same area the action occurred, then departs before it interrupts the next thought.',
+  },
+  {
+    title: 'Menu ↔ Close',
+    category: 'Icon morph',
+    tags: 'interaction icon navigation',
+    timing: '220ms',
+    preview: 'menu',
+    from: 'menu',
+    to: 'close',
+    trigger: 'Navigation changes its expanded state.',
+    frames:
+      'Rest: three strokes at -8px, 0px, and 8px. 0–180ms: outer lines centre and rotate, middle line fades. 180–220ms: settle.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description:
+      'Three menu strokes meet at centre, rotate into a close icon, and preserve a 44px target.',
+  },
+];
+
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+const milliseconds = (timing: string) => {
+  if (timing.endsWith('ms')) return Number.parseFloat(timing);
+  if (timing.endsWith('s')) return Number.parseFloat(timing) * 1000;
+  return 240;
+};
+
+function propertiesFor(preview: string) {
+  if (['loader', 'menu', 'icon', 'sun', 'check', 'copy'].includes(preview))
+    return ['transform', 'opacity'];
+  if (
+    ['toggle', 'tabs', 'segment', 'swipe', 'drag', 'magnet', 'cursor'].includes(
+      preview,
+    )
+  )
+    return ['translate', 'background-color', 'shadow'];
+  if (['sheet', 'stack'].includes(preview))
+    return ['translate', 'rotate', 'shadow', 'z-index state'];
+  if (['ripple', 'burst', 'hotspot', 'radial', 'hold'].includes(preview))
+    return ['scale', 'opacity', 'progress'];
+  return ['transform', 'opacity'];
+}
+
+function buildBreakdown(seed: BlueprintSeed): MotionBreakdown {
+  const duration = milliseconds(seed.timing);
+  const isContinuous = ['loader', 'marquee', 'hotspot'].includes(seed.preview);
+  return {
+    intent: seed.description,
+    phases: seed.frames
+      .split(/(?=\b(?:Rest|Trigger|Release|Leaving|0–|[0-9]+–))/)
+      .map((part) => part.trim())
+      .filter(Boolean),
+    movingElements: [
+      `Primary ${seed.preview} layer`,
+      `${seed.from} state`,
+      `${seed.to} state`,
+    ],
+    animatedProperties: propertiesFor(seed.preview),
+    durationRationale: isContinuous
+      ? 'This is ambient or progress motion. The longer duration keeps velocity readable and avoids a frantic loop.'
+      : duration <= 180
+        ? 'This is direct manipulation feedback, so it completes within the immediate-response window.'
+        : duration <= 420
+          ? 'This duration leaves enough time to read the state change while keeping the interface responsive.'
+          : 'The movement covers multiple visual phases, so the extra time preserves the relationship between them.',
+    easingRationale:
+      seed.easing === 'linear'
+        ? 'Linear motion communicates continuous progress or constant velocity. Do not use it for object settling.'
+        : seed.easing.startsWith('spring')
+          ? 'The spring keeps spatial continuity and adds one controlled settle. Increase damping before reducing stiffness if it feels noisy.'
+          : 'The fast acceleration and long ease-out make the state feel responsive while giving the final pixels time to settle.',
+    implementationNotes: [
+      `Keep ${seed.from} and ${seed.to} aligned to the same visual anchor.`,
+      `Drive the transition from semantic state, not a timer, when the trigger is interactive.`,
+      `Use ${propertiesFor(seed.preview).join(', ')} and avoid layout work inside the animation loop.`,
+    ],
+    avoid: [
+      'Do not add bounce unless a real object pickup or spring settle is part of the interaction.',
+      'Do not hide the final state from assistive technology.',
+      'Do not make the user wait for animation before the underlying state updates.',
+    ],
+    reducedMotion: isContinuous
+      ? 'Show the stable end state and remove the repeating loop.'
+      : 'Swap to the final state instantly, preserving colour, label, and accessible state.',
+    accessibility: [
+      'Use a minimum 44 by 44 pixel interactive target.',
+      `Expose the ${seed.from} and ${seed.to} states with aria-pressed, aria-expanded, or an updated accessible label.`,
+      'Keep visible keyboard focus independent from the animation.',
+    ],
+  };
+}
+
+function buildPrompt(seed: BlueprintSeed, breakdown: MotionBreakdown) {
+  return `Build the “${seed.title}” Motion Blueprint as an original, production-ready interface interaction.
+
+Intent
+${breakdown.intent}
+
+Frame analysis
+${seed.frames}
+
+Motion specification
+- Trigger: ${seed.trigger}
+- State: ${seed.from} → ${seed.to}
+- Duration: ${seed.timing}
+- Easing: ${seed.easing}
+- Moving elements: ${breakdown.movingElements.join(', ')}
+- Animate: ${breakdown.animatedProperties.join(', ')}
+- Easing rationale: ${breakdown.easingRationale}
+- Reduced motion: ${breakdown.reducedMotion}
+
+Implementation requirements
+- Keep the interactive target at least 44 by 44 pixels.
+- Update semantic state immediately when triggered.
+- Support pointer, touch, keyboard, forward, and reverse transitions.
+- Use transform and opacity where possible, avoid layout thrashing, and preserve the visual anchor.
+- Return self-contained code plus a short note explaining which timing or easing values are safe to tune.
+
+Acceptance test
+Compare rest, peak, settle, and reverse states against this specification. Confirm keyboard focus and prefers-reduced-motion behaviour.`;
+}
+
+function buildPlusCloseCode(): Record<CodeTarget, string> {
+  return {
+    'html-css': `<button class="plus-close" type="button" aria-expanded="false" aria-label="Open disclosure">
+  <span class="plus-close__bar plus-close__bar--horizontal" aria-hidden="true"></span>
+  <span class="plus-close__bar plus-close__bar--vertical" aria-hidden="true"></span>
+</button>
+<script>
+  const control = document.querySelector('.plus-close');
+  control.addEventListener('click', () => {
+    const expanded = control.getAttribute('aria-expanded') !== 'true';
+    control.setAttribute('aria-expanded', String(expanded));
+    control.setAttribute('aria-label', expanded ? 'Close disclosure' : 'Open disclosure');
+  });
+</script>
+
+<style>
+.plus-close { position: relative; width: 44px; height: 44px; border: 0; background: transparent; color: currentColor; }
+.plus-close__bar { position: absolute; top: 50%; left: 50%; width: 24px; height: 2px; border-radius: 999px; background: currentColor; transform-origin: center; transition: transform 200ms cubic-bezier(.22, 1, .36, 1); }
+.plus-close__bar--horizontal { transform: translate(-50%, -50%) rotate(0deg); }
+.plus-close__bar--vertical { transform: translate(-50%, -50%) rotate(90deg); }
+.plus-close[aria-expanded="true"] .plus-close__bar--horizontal { transform: translate(-50%, -50%) rotate(45deg); }
+.plus-close[aria-expanded="true"] .plus-close__bar--vertical { transform: translate(-50%, -50%) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .plus-close__bar { transition-duration: .001ms; } }
+</style>`,
+    scss: `.plus-close {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: currentColor;
+
+  &__bar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transform-origin: center;
+    transition: transform 200ms cubic-bezier(.22, 1, .36, 1);
+
+    &--horizontal { transform: translate(-50%, -50%) rotate(0deg); }
+    &--vertical { transform: translate(-50%, -50%) rotate(90deg); }
+  }
+
+  &[aria-expanded='true'] {
+    .plus-close__bar--horizontal { transform: translate(-50%, -50%) rotate(45deg); }
+    .plus-close__bar--vertical { transform: translate(-50%, -50%) rotate(-45deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plus-close__bar { transition-duration: .001ms; }
+}`,
+    shadcn: `'use client';
+
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Button } from '@/components/ui/button';
+
+const transition = { duration: .2, ease: [.22, 1, .36, 1] as const };
+
+export function PlusClose() {
+  const [expanded, setExpanded] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  return <Button variant="ghost" size="icon" className="relative" aria-expanded={expanded} aria-label={expanded ? 'Close disclosure' : 'Open disclosure'} onClick={() => setExpanded(value => !value)}>
+    <motion.span aria-hidden="true" className="absolute h-0.5 w-6 rounded-full bg-current" animate={{ rotate: expanded ? 45 : 0 }} transition={reduceMotion ? { duration: 0 } : transition} />
+    <motion.span aria-hidden="true" className="absolute h-0.5 w-6 rounded-full bg-current" animate={{ rotate: expanded ? -45 : 90 }} transition={reduceMotion ? { duration: 0 } : transition} />
+  </Button>;
+}`,
+    'react-motion': `import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+
+const transition = { duration: .2, ease: [.22, 1, .36, 1] as const };
+
+export function PlusClose() {
+  const [expanded, setExpanded] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  return <button type="button" aria-expanded={expanded} aria-label={expanded ? 'Close disclosure' : 'Open disclosure'} onClick={() => setExpanded(value => !value)} style={{ position: 'relative', width: 44, height: 44 }}>
+    <motion.span aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', width: 24, height: 2, borderRadius: 999, background: 'currentColor' }} animate={{ x: '-50%', y: '-50%', rotate: expanded ? 45 : 0 }} transition={reduceMotion ? { duration: 0 } : transition} />
+    <motion.span aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', width: 24, height: 2, borderRadius: 999, background: 'currentColor' }} animate={{ x: '-50%', y: '-50%', rotate: expanded ? -45 : 90 }} transition={reduceMotion ? { duration: 0 } : transition} />
+  </button>;
+}`,
+    'react-native': `import { useState } from 'react';
+import { Pressable, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+
+export function PlusClose() {
+  const [expanded, setExpanded] = useState(false);
+  const progress = useSharedValue(0);
+  const reduceMotion = useReducedMotion();
+  const horizontalStyle = useAnimatedStyle(() => ({ transform: [{ rotate: \`\${45 * progress.value}deg\` }] }));
+  const verticalStyle = useAnimatedStyle(() => ({ transform: [{ rotate: \`\${90 - 135 * progress.value}deg\` }] }));
+
+  const toggle = () => {
+    const next = !expanded;
+    setExpanded(next);
+    progress.value = withTiming(next ? 1 : 0, { duration: reduceMotion ? 0 : 200, easing: Easing.bezier(.22, 1, .36, 1) });
+  };
+
+  return <Pressable accessibilityRole="button" accessibilityState={{ expanded }} accessibilityLabel={expanded ? 'Close disclosure' : 'Open disclosure'} onPress={toggle} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ width: 24, height: 24, alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View style={[{ position: 'absolute', width: 24, height: 2, borderRadius: 999, backgroundColor: '#20252d' }, horizontalStyle]} />
+      <Animated.View style={[{ position: 'absolute', width: 24, height: 2, borderRadius: 999, backgroundColor: '#20252d' }, verticalStyle]} />
+    </View>
+  </Pressable>;
+}`,
+  };
+}
+
+const patternImplementations: Partial<
+  Record<string, (seed: BlueprintSeed) => Record<CodeTarget, string>>
+> = {
+  'Inline validation shake': validationCode,
+  'Drag handle pickup': pickupCode,
+  'Swipe action reveal': swipeCode,
+  'Signal toast': toastCode,
+  'Map detail sheet': sheetCode,
+  'Segmented-control indicator': tabsCode,
+  'Sun ↔ Moon': themeCode,
+  'Magnetic CTA': magneticCode,
+  'Pointer-origin ripple': rippleCode,
+  'Bookmark outline ↔ filled': selectionCode,
+  'Checkbox path draw': selectionCode,
+  'Favorite burst': selectionCode,
+  'Arrow → Checkmark': morphIconCode,
+  'Play → Pause': morphIconCode,
+  'Button press and release': pressCode,
+  'Copy confirmation': copyCode,
+  'Plus ↔ Close': buildPlusCloseCode,
+  'Weightless toggle': toggleCode,
+  'Menu ↔ Close': menuCode,
+  'Count change flip': countCode,
+};
+
+function buildCode(seed: BlueprintSeed): Record<CodeTarget, string> {
+  const implementation = patternImplementations[seed.title];
+  if (implementation) return implementation(seed);
+  throw new Error(`Missing implementation: ${seed.title}`);
+}
+
+function estimateTokens(
+  prompt: string,
+  code: Record<CodeTarget, string>,
+): TokenEstimate {
+  return {
+    basis:
+      'Approximate source size using four characters per token. This is not a model-specific token count, generation budget, or savings estimate.',
+    prompt: Math.ceil(prompt.length / 4),
+    sourceByTarget: Object.fromEntries(
+      codeTargets.map((target) => [target, Math.ceil(code[target].length / 4)]),
+    ) as Record<CodeTarget, number>,
+  };
+}
+
+export function implementationKindFor(
+  title: string,
+): MotionBlueprint['implementationKind'] {
+  if (!patternImplementations[title])
+    throw new Error(`Missing implementation: ${title}`);
+  return 'specific';
+}
+
+function createBlueprint(seed: BlueprintSeed): MotionBlueprint {
+  const breakdown = buildBreakdown(seed);
+  const prompt = buildPrompt(seed, breakdown);
+  const code = buildCode(seed);
+  return {
+    ...seed,
+    motion: (savedMotionTakes as Record<string, MotionTake>)[slugify(seed.title)] ?? { sourceHash: '', tracks: [] },
+    slug: slugify(seed.title),
+    breakdown,
+    prompt,
+    code,
+    implementationKind: implementationKindFor(seed.title),
+    tokenEstimate: estimateTokens(prompt, code),
+  };
+}
+
+export const blueprints: MotionBlueprint[] = [
+  ...featuredBlueprints,
+  ...(motionLibraryStudies as BlueprintSeed[]),
+].map(createBlueprint);
+export const blueprintBySlug = new Map(
+  blueprints.map((blueprint) => [blueprint.slug, blueprint]),
+);
+
+export type BlueprintCard = Pick<
+  MotionBlueprint,
+  'slug' | 'title' | 'category' | 'tags' | 'timing' | 'preview' | 'from' | 'to'
+>;
+export const blueprintCards: BlueprintCard[] = blueprints.map(
+  ({ slug, title, category, tags, timing, preview, from, to }) => ({
+    slug,
+    title,
+    category,
+    tags,
+    timing,
+    preview,
+    from,
+    to,
+  }),
+);
+
+export function findBlueprint(query: string) {
+  const normalized = query.toLowerCase().trim();
+  return (
+    blueprints.find(
+      (blueprint) =>
+        blueprint.slug === normalized ||
+        blueprint.title.toLowerCase() === normalized,
+    ) ??
+    blueprints.find((blueprint) =>
+      `${blueprint.title} ${blueprint.tags} ${blueprint.category}`
+        .toLowerCase()
+        .includes(normalized),
+    )
+  );
+}
+
+export function searchBlueprints(query = '', category = 'all') {
+  const normalized = query.toLowerCase().trim();
+  return blueprints.filter((blueprint) => {
+    const categoryMatches =
+      category === 'all' ||
+      blueprint.tags.includes(category.toLowerCase()) ||
+      blueprint.category.toLowerCase() === category.toLowerCase();
+    const queryMatches =
+      !normalized ||
+      `${blueprint.title} ${blueprint.tags} ${blueprint.category} ${blueprint.description}`
+        .toLowerCase()
+        .includes(normalized);
+    return categoryMatches && queryMatches;
+  });
+}
