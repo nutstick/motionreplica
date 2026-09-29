@@ -886,7 +886,7 @@
     ]
   },
   "favorite-burst": {
-    "sourceHash": "1aa133c2c470972c8c8fdba6f00eaa38ab7eb847a94bd979d03cea2926074efc",
+    "sourceHash": "4ba64a0f060f3c186d56c8b4bb1b16c7243999837f645dcaffa2a4de159bb3fb",
     "tracks": [
       {
         "delay": 0,
@@ -1119,7 +1119,7 @@
             "easing": "ease-out",
             "offset": 1,
             "opacity": "0",
-            "transform": "translate(-15px, 1.83697e-15px)"
+            "transform": "translate(-15px)"
           }
         ],
         "id": 5,

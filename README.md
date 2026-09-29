@@ -19,7 +19,7 @@ Connect `nutstick/motion-blueprint` in the existing Vercel project's **Settings 
 
 The website needs no environment variables or database. `.vercel/` remains local and ignored; Git integration is configured in Vercel, not stored in this repository. The current MCP server is local-only and is not deployed as a remote endpoint by this configuration.
 
-The build includes saved-motion verification. The earlier cloud build failed with a `favorite-burst` source-hash mismatch; this needs to be resolved before a successful deployment. Do not disable the check to deploy.
+The build includes saved-motion verification and rejects stale takes. Generated particle coordinates use fixed decimal precision so source hashes stay stable across JavaScript runtimes. After changing an example or the preview document, regenerate and commit the saved takes before deploying.
 
 ## Code coverage
 

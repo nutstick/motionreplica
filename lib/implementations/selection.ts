@@ -12,12 +12,13 @@ export function selectionCode(seed: BlueprintSeed): Record<CodeTarget, string> {
         : 'bookmark';
   const duration = Number.parseFloat(seed.timing);
   const stateAttribute = kind === 'check' ? 'aria-checked' : 'aria-pressed';
+  // Fixed precision keeps generated HTML hashes stable across JS runtimes.
   const svg =
     kind === 'bookmark'
       ? `<path class="selection-fill" d="${bookmark}"/><path class="selection-outline" d="${bookmark}"/>`
       : kind === 'check'
         ? '<rect class="selection-box" x="3" y="3" width="18" height="18" rx="4"/><path class="selection-check" d="m7 12 3 3 7-7" pathLength="1"/>'
-        : `<path class="selection-heart" d="${heart}"/>${Array.from({ length: 6 }, (_, i) => `<circle class="selection-particle" cx="12" cy="12" r="1" style="--dx:${Math.cos((i * Math.PI) / 3) * 15}px;--dy:${Math.sin((i * Math.PI) / 3) * 15}px"/>`).join('')}`;
+        : `<path class="selection-heart" d="${heart}"/>${Array.from({ length: 6 }, (_, i) => `<circle class="selection-particle" cx="12" cy="12" r="1" style="--dx:${(Math.cos((i * Math.PI) / 3) * 15).toFixed(6)}px;--dy:${(Math.sin((i * Math.PI) / 3) * 15).toFixed(6)}px"/>`).join('')}`;
   const css = `.selection-control { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 6px; background: transparent; color: #175bc5; cursor: pointer; }
 .selection-control svg { width: 24px; height: 24px; overflow: visible; }
 .selection-control:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
