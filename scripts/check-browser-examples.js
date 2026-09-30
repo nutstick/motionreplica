@@ -62,39 +62,70 @@
         assert(root.childElementCount > 0, 'Empty component');
         switch (slug) {
           case 'gallery-focus-zoom': {
-            const tiles = buttons();
+            const tiles = [...root.querySelectorAll('.focus-card')];
             const viewport = root.querySelector('.focus-viewport');
-            const selected = () => tiles.filter(tile => tile.getAttribute('aria-pressed') === 'true');
+            const grid = root.querySelector('.focus-grid');
+            const cover = () => root.querySelector('.focus-cover');
+            const opened = () => cover() && !cover().hidden;
+            const verifyCoverage = () => {
+              const photo = cover().getBoundingClientRect(), area = viewport.getBoundingClientRect();
+              for (const edge of ['left', 'right', 'top', 'bottom'])
+                assert(Math.abs(photo[edge] - area[edge]) < 1, 'Photo does not cover 100% of gallery: ' + edge);
+              assert(win.getComputedStyle(cover().querySelector('img')).objectFit === 'cover', 'Image does not use cover sizing');
+            };
             await wait();
-            for (const tile of tiles) {
-              const originalWidth = tile.offsetWidth;
-              await click(tile);
-              await wait(550);
-              assert(selected().length === 1 && selected()[0] === tile, 'Photo selection is not exclusive');
-              const bounds = tile.getBoundingClientRect(), frame = viewport.getBoundingClientRect();
-              assert(bounds.width > originalWidth, 'Photo did not enlarge');
-              assert(bounds.left >= frame.left + 10 && bounds.right <= frame.right - 10, 'Photo is clipped horizontally');
-              assert(bounds.top >= frame.top + 10 && bounds.bottom <= frame.bottom - 10, 'Photo is clipped vertically');
-              assert(win.getComputedStyle(tiles.find(item => item !== tile)).opacity < 1, 'Surrounding photos did not dim');
-              assert(tile.querySelector('img') && root.querySelectorAll('.focus-card').length === tiles.length, 'Grid slots were removed');
-              await key(tile, 'Escape');
-              assert(selected().length === 0, 'Escape did not restore photos');
-              await wait(550);
-            }
-            await click(tiles[0]);await click(tiles[0]);
-            assert(selected().length === 0, 'Second activation did not restore photo');
+            tiles[0].dispatchEvent(new win.PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+            tiles[0].dispatchEvent(new win.PointerEvent('pointerenter', { pointerType: 'mouse' }));
+            await wait(550);
+            assert(tiles[0].getAttribute('aria-pressed') === 'true', 'Mouse preview did not open');
+            assert(!opened(), 'Hover opened the cover view');
+            tiles[0].dispatchEvent(new win.PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse' }));
+            tiles[0].dispatchEvent(new win.PointerEvent('pointerleave', { pointerType: 'mouse' }));
+            await wait();
+            assert(tiles[0].getAttribute('aria-pressed') === 'false', 'Hover did not restore on leave');
+            assert(Number(win.getComputedStyle(tiles[0]).zIndex) < 2, 'Leaving photo stays raised while shrinking');
+            tiles[5].dispatchEvent(new win.PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+            tiles[5].dispatchEvent(new win.PointerEvent('pointerenter', { pointerType: 'mouse' }));
+            await wait(100);
+            tiles[5].dispatchEvent(new win.PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse' }));
+            tiles[5].dispatchEvent(new win.PointerEvent('pointerleave', { pointerType: 'mouse' }));
             tiles[1].dispatchEvent(new win.PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
             tiles[1].dispatchEvent(new win.PointerEvent('pointerenter', { pointerType: 'mouse' }));
             await wait();
-            assert(selected()[0] === tiles[1], 'Mouse preview did not open after restoring a held photo');
+            assert(Number(win.getComputedStyle(tiles[1]).zIndex) > Number(win.getComputedStyle(tiles[5]).zIndex), 'Previous photo covers the newly hovered photo');
             tiles[1].dispatchEvent(new win.PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse' }));
             tiles[1].dispatchEvent(new win.PointerEvent('pointerleave', { pointerType: 'mouse' }));
+            await wait(550);
+            for (const tile of tiles) {
+              await click(tile);
+              assert(opened(), 'Click did not open photo cover');
+              const first = cover().getBoundingClientRect(), area = viewport.getBoundingClientRect();
+              assert(first.width < area.width - 1 && first.height < area.height - 1, 'Photo appeared at full size instead of growing');
+              const photoStyle = win.getComputedStyle(cover().querySelector('img'));
+              assert(win.getComputedStyle(cover()).opacity === '1' && photoStyle.opacity === '1' && photoStyle.filter === 'none', 'Expanding photo fades or blurs');
+              await wait(80);
+              const middle = cover().getBoundingClientRect();
+              assert(middle.width > first.width && middle.height > first.height, 'Photo did not grow continuously');
+              await wait(500);
+              verifyCoverage();
+              assert(cover().querySelector('img').src === tile.querySelector('img').src, 'Wrong photo opened');
+              assert(tile.getAttribute('aria-expanded') === 'true', 'Open state is not exposed');
+              assert(grid.inert, 'Covered grid remains interactive');
+              assert(doc.activeElement === root.querySelector('.focus-close'), 'Close control did not receive focus');
+              await click(root.querySelector('.focus-close'));
+              assert(!opened() && !grid.inert, 'Close control did not restore grid');
+              assert(doc.activeElement === tile, 'Focus did not return to original photo');
+              assert(root.querySelectorAll('.focus-card').length === tiles.length, 'Original grid slots were removed');
+            }
+            viewport.scrollTop = viewport.scrollHeight;
             await wait();
-            assert(selected().length === 0, 'Mouse preview did not restore on leave');
-            await click(tiles[2]);
-            viewport.dispatchEvent(new win.Event('scroll'));
-            await wait();
-            assert(selected().length === 0, 'Scrolling did not restore photo');
+            const scrollTop = viewport.scrollTop;
+            await click(tiles[tiles.length - 1]);
+            await wait(550);
+            verifyCoverage();
+            await key(root.querySelector('.focus-close'), 'Escape');
+            assert(!opened(), 'Escape did not close photo cover');
+            assert(viewport.scrollTop === scrollTop, 'Original scroll position was lost');
             break;
           }
           case 'music-player-hero-expansion': {

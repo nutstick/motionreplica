@@ -1798,529 +1798,78 @@
     ]
   },
   "gallery-focus-zoom": {
-    "sourceHash": "1305447b89d3102d543a3b9a0246dfc2cb49f658110c6dfc86b28912c255127d",
+    "sourceHash": "3e6bd9b7055c6734865820221d4b705e1d88a1905d437803d94239a84e7bc62d",
     "tracks": [
       {
         "delay": 0,
         "duration": 500,
         "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
         "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "element": "focus card",
+        "element": "focus cover",
         "frames": [
           {
+            "borderRadius": "4px",
             "composite": "auto",
             "easing": "linear",
-            "offset": 0,
-            "transform": "none"
+            "height": "28.2353%",
+            "left": "5.18519%",
+            "offset": null,
+            "top": "8.23529%",
+            "width": "29.1348%"
           },
           {
+            "borderRadius": "0px",
             "composite": "auto",
             "easing": "linear",
-            "offset": 1,
-            "transform": "translate(35.025px, 15.2px) scale(1.65)"
+            "height": "100%",
+            "left": "0px",
+            "offset": null,
+            "top": "0px",
+            "width": "100%"
           }
         ],
         "id": 0,
         "loop": false,
         "offset": 0,
         "properties": [
-          "transform"
+          "height",
+          "left",
+          "top",
+          "width",
+          "borderRadius"
         ],
         "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)"
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1)"
       },
       {
-        "delay": 0,
-        "duration": 500,
-        "easing": "steps(1, start)",
-        "effectEasing": "steps(1, start)",
-        "element": "focus card",
+        "delay": 280,
+        "duration": 160,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "element": "focus close",
         "frames": [
           {
             "composite": "auto",
             "easing": "linear",
-            "offset": 0,
-            "zIndex": "0"
+            "offset": null,
+            "opacity": "0"
           },
           {
             "composite": "auto",
             "easing": "linear",
-            "offset": 1,
-            "zIndex": "2"
+            "offset": null,
+            "opacity": "1"
           }
         ],
         "id": 1,
         "loop": false,
         "offset": 0,
         "properties": [
-          "zIndex"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "none",
-            "offset": 0
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "blur(3px)",
-            "offset": 1
-          }
-        ],
-        "id": 2,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "filter"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 0,
-            "opacity": "1"
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 1,
-            "opacity": "0.55"
-          }
-        ],
-        "id": 3,
-        "loop": false,
-        "offset": 0,
-        "properties": [
           "opacity"
         ],
         "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "none",
-            "offset": 0
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "blur(3px)",
-            "offset": 1
-          }
-        ],
-        "id": 4,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "filter"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 0,
-            "opacity": "1"
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 1,
-            "opacity": "0.55"
-          }
-        ],
-        "id": 5,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "opacity"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "none",
-            "offset": 0
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "blur(3px)",
-            "offset": 1
-          }
-        ],
-        "id": 6,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "filter"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(4)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 0,
-            "opacity": "1"
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 1,
-            "opacity": "0.55"
-          }
-        ],
-        "id": 7,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "opacity"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(4)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "none",
-            "offset": 0
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "blur(3px)",
-            "offset": 1
-          }
-        ],
-        "id": 8,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "filter"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(5)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 0,
-            "opacity": "1"
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 1,
-            "opacity": "0.55"
-          }
-        ],
-        "id": 9,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "opacity"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(5)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "none",
-            "offset": 0
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "blur(3px)",
-            "offset": 1
-          }
-        ],
-        "id": 10,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "filter"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(6)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 0,
-            "opacity": "1"
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 1,
-            "opacity": "0.55"
-          }
-        ],
-        "id": 11,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "opacity"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(6)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "none",
-            "offset": 0
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "blur(3px)",
-            "offset": 1
-          }
-        ],
-        "id": 12,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "filter"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(7)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 0,
-            "opacity": "1"
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 1,
-            "opacity": "0.55"
-          }
-        ],
-        "id": 13,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "opacity"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(7)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "none",
-            "offset": 0
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "blur(3px)",
-            "offset": 1
-          }
-        ],
-        "id": 14,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "filter"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(8)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 0,
-            "opacity": "1"
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 1,
-            "opacity": "0.55"
-          }
-        ],
-        "id": 15,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "opacity"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(8)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "none",
-            "offset": 0
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "filter": "blur(3px)",
-            "offset": 1
-          }
-        ],
-        "id": 16,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "filter"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(9)"
-      },
-      {
-        "delay": 0,
-        "duration": 240,
-        "easing": "ease-out",
-        "effectEasing": "ease-out",
-        "element": "focus card",
-        "frames": [
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 0,
-            "opacity": "1"
-          },
-          {
-            "composite": "auto",
-            "easing": "linear",
-            "offset": 1,
-            "opacity": "0.55"
-          }
-        ],
-        "id": 17,
-        "loop": false,
-        "offset": 0,
-        "properties": [
-          "opacity"
-        ],
-        "pseudoElement": null,
-        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(9)"
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(1)",
+        "textContent": "×"
       }
     ]
   }
