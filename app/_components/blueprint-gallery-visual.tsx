@@ -14,10 +14,14 @@ import { TabsVisual } from './blueprint-visuals/tabs-visual';
 import { TimelineVisual } from './blueprint-visuals/timeline-visual';
 import { ToastVisual } from './blueprint-visuals/toast-visual';
 import { ToggleVisual } from './blueprint-visuals/toggle-visual';
+import { GalleryVisual } from './blueprint-visuals/gallery-visual';
+import { PlayerVisual } from './blueprint-visuals/data-morph-visual';
 
 const visualRenderers: Partial<
   Record<string, ComponentType<BlueprintVisualProps>>
 > = {
+  gallery: GalleryVisual,
+  player: PlayerVisual,
   bookmark: BookmarkVisual,
   count: CountVisual,
   loader: LoaderVisual,

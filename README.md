@@ -1,6 +1,6 @@
 # Motion Blueprint
 
-A catalogue of 20 interface-motion studies with timeline previews, motion specifications, recreation prompts, and code examples. Browse, search, filter, or save references locally in your browser. The same catalogue is available to coding agents over MCP.
+A catalogue of 22 interface-motion studies with timeline previews, motion specifications, recreation prompts, and code examples. Browse, search, filter, or save references locally in your browser. New studies include a gallery focus zoom inspired by Harsh Singh, a music player that expands around persistent album artwork, inspired by zero (@twoclipping). The same catalogue is available to coding agents over MCP.
 
 ## Run
 
@@ -23,7 +23,7 @@ The build includes saved-motion verification and rejects stale takes. Generated 
 
 ## Code coverage
 
-All 20 studies have pattern-specific implementations across HTML/CSS, SCSS, React Motion, shadcn, and React Native Reanimated. One interactive inspector runs the HTML example and loads a saved, representative motion take immediately. Each timeline row identifies an animated element and its properties. Replay, slow playback, and scrubbing use the saved keyframes without repeating the action. Live interaction updates the playhead without rediscovering or measuring tracks. Select a row to see its duration, delay, and easing. Pointer-dependent effects use a representative gesture for inspection while the live example remains responsive to real input. SCSS tabs contain styles and use the HTML tab’s markup and event handling.
+All 22 studies have pattern-specific implementations across HTML/CSS, SCSS, React Motion, shadcn, and React Native Reanimated. One interactive inspector runs the HTML example and loads a saved, representative motion take immediately. Each timeline row identifies an animated element and its properties. Replay, slow playback, and scrubbing use the saved keyframes without repeating the action. Live interaction updates the playhead without rediscovering or measuring tracks. Select a row to see its duration, delay, and easing. Pointer-dependent effects use a representative gesture for inspection while the live example remains responsive to real input. SCSS tabs contain styles and use the HTML tab’s markup and event handling.
 
 Examples are local demonstrations: connect their state and callbacks to your application. Native examples require React Native Reanimated; SVG examples also require `react-native-svg`. Native sources are syntax checked, but have not been run in a simulator. Token estimates describe approximate prompt and source sizes, not predicted model usage or savings.
 
@@ -38,7 +38,7 @@ bun run motion:generate
 bun run test:motion
 ```
 
-Set `MOTION_PREVIEW_URL` if the dev server is not on port 3000. Generation uses a separate browser session and runs representative gestures in disposable iframes. It simulates the copy button’s visual state without touching the clipboard. Saved takes are versioned with the source; the prebuild check rejects missing or stale takes. Ordinary page loads never regenerate them.
+Set `MOTION_PREVIEW_URL` if the dev server is not on port 3000. Set `MOTION_BLUEPRINT_SLUG` to regenerate only one blueprint while preserving the other saved takes. Generation uses a separate browser session and runs representative gestures in disposable iframes. It simulates the copy button’s visual state without touching the clipboard. Saved takes are versioned with the source; the prebuild check rejects missing or stale takes. Ordinary page loads never regenerate them.
 
 ## MCP
 
@@ -79,7 +79,7 @@ bun run test:mcp
 bun run build
 ```
 
-The catalogue check requires dedicated implementations, unique route slugs, and valid generated TSX/JavaScript syntax. The web-example check typechecks all 40 React and shadcn snippets against the installed React/Motion versions, using native-element props for the app-owned shadcn components. The MCP test checks every record and all 100 code examples against the website source, plus category searches, result limits, and missing-record handling. The build prerenders all blueprint pages.
+The catalogue check requires dedicated implementations, unique route slugs, and valid generated TSX/JavaScript syntax. The web-example check typechecks all React and shadcn snippets against the installed React/Motion versions, using native-element props for the app-owned shadcn components. The MCP test checks every record and all code examples against the website source, plus category searches, result limits, and missing-record handling. The build prerenders all blueprint pages.
 
 For isolated browser checks:
 
@@ -87,9 +87,9 @@ For isolated browser checks:
 bun scripts/build-example-fixture.ts
 ```
 
-Open the printed local HTML path in a browser, then evaluate `scripts/check-browser-examples.js` in that page. It exercises all 60 HTML, React, and shadcn examples: toggles, disclosures, keyboard tabs, validation, clipboard success/failure, drag pickup, swipe actions, and other pattern-specific behavior. Set `window.testTarget` to `html-css`, `react-motion`, or `shadcn` to run a smaller batch. The shadcn fixture uses native button/input adapters; application-specific shadcn styling is not covered.
+Open the printed local HTML path in a browser, then evaluate `scripts/check-browser-examples.js` in that page. It exercises all HTML, React, and shadcn examples: toggles, disclosures, keyboard tabs, validation, clipboard success/failure, drag pickup, swipe actions, and other pattern-specific behavior. Set `window.testTarget` to `html-css`, `react-motion`, or `shadcn` to run a smaller batch. The shadcn fixture uses native button/input adapters; application-specific shadcn styling is not covered.
 
-The unified inspector has a separate browser regression check: open `/blueprints/weightless-toggle` and evaluate `scripts/check-motion-inspector.js`. It checks immediate scrubbing, stable timeline width, pause/resume, zoom, theme changes, reset, and zero animation-discovery calls during live interaction. With the dev server running, `bun scripts/check-precomputed-motion.ts` verifies pre-interaction replay and unchanged action state across all 20 examples.
+The unified inspector has a separate browser regression check: open `/blueprints/weightless-toggle` and evaluate `scripts/check-motion-inspector.js`. It checks immediate scrubbing, stable timeline width, pause/resume, zoom, theme changes, reset, and zero animation-discovery calls during live interaction. With the dev server running, `bun scripts/check-precomputed-motion.ts` verifies pre-interaction replay and unchanged action state across all 22 examples.
 
 ## Structure
 

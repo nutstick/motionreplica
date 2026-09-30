@@ -61,6 +61,58 @@
         const text = () => root.textContent;
         assert(root.childElementCount > 0, 'Empty component');
         switch (slug) {
+          case 'gallery-focus-zoom': {
+            const tiles = buttons();
+            const viewport = root.querySelector('.focus-viewport');
+            const selected = () => tiles.filter(tile => tile.getAttribute('aria-pressed') === 'true');
+            await wait();
+            for (const tile of tiles) {
+              const originalWidth = tile.offsetWidth;
+              await click(tile);
+              await wait(550);
+              assert(selected().length === 1 && selected()[0] === tile, 'Photo selection is not exclusive');
+              const bounds = tile.getBoundingClientRect(), frame = viewport.getBoundingClientRect();
+              assert(bounds.width > originalWidth, 'Photo did not enlarge');
+              assert(bounds.left >= frame.left + 10 && bounds.right <= frame.right - 10, 'Photo is clipped horizontally');
+              assert(bounds.top >= frame.top + 10 && bounds.bottom <= frame.bottom - 10, 'Photo is clipped vertically');
+              assert(win.getComputedStyle(tiles.find(item => item !== tile)).opacity < 1, 'Surrounding photos did not dim');
+              assert(tile.querySelector('img') && root.querySelectorAll('.focus-card').length === tiles.length, 'Grid slots were removed');
+              await key(tile, 'Escape');
+              assert(selected().length === 0, 'Escape did not restore photos');
+              await wait(550);
+            }
+            await click(tiles[0]);await click(tiles[0]);
+            assert(selected().length === 0, 'Second activation did not restore photo');
+            tiles[1].dispatchEvent(new win.PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+            tiles[1].dispatchEvent(new win.PointerEvent('pointerenter', { pointerType: 'mouse' }));
+            await wait();
+            assert(selected()[0] === tiles[1], 'Mouse preview did not open after restoring a held photo');
+            tiles[1].dispatchEvent(new win.PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse' }));
+            tiles[1].dispatchEvent(new win.PointerEvent('pointerleave', { pointerType: 'mouse' }));
+            await wait();
+            assert(selected().length === 0, 'Mouse preview did not restore on leave');
+            await click(tiles[2]);
+            viewport.dispatchEvent(new win.Event('scroll'));
+            await wait();
+            assert(selected().length === 0, 'Scrolling did not restore photo');
+            break;
+          }
+          case 'music-player-hero-expansion': {
+            const art = root.querySelector('.player-art');
+            await click(button());
+            assert(button().getAttribute('aria-expanded') === 'true', 'Player did not expand');
+            assert(root.querySelector('.player-art') === art, 'Artwork was replaced during expansion');
+            assert(root.querySelector('.player-details').getAttribute('aria-hidden') === 'false', 'Expanded details are hidden');
+            await key(button(), 'Escape');
+            assert(button().getAttribute('aria-expanded') === 'false', 'Escape did not collapse player');
+            await wait(550);
+            assert(Math.abs(root.querySelector('.hero-player').getBoundingClientRect().height - 76) < 2, 'Player did not return to mini geometry');
+            await click(button());
+            await wait(550);
+            assert(Math.abs(root.querySelector('.hero-player').getBoundingClientRect().height - 340) < 2, 'Player did not reach expanded geometry');
+            await click(button());
+            break;
+          }
           case 'weightless-toggle':
           case 'toggle-travel':
             await click(button());

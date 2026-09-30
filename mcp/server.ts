@@ -94,6 +94,7 @@ export function createMotionBlueprintServer() {
         tokenEstimate: z.record(z.string(), z.unknown()),
         codeTargets: z.array(z.string()),
         implementationKind: z.literal('specific'),
+        reference: z.object({ author: z.string(), url: z.string() }).optional(),
       }),
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
@@ -111,6 +112,7 @@ export function createMotionBlueprintServer() {
         };
       return asToolResult({
         slug: blueprint.slug,
+        ...(blueprint.reference ? { reference: blueprint.reference } : {}),
         title: blueprint.title,
         category: blueprint.category,
         description: blueprint.description,

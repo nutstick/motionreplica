@@ -1,3 +1,5 @@
+import { galleryImages } from './gallery-images';
+
 export const stageColors: Record<string, string> = {
   '--stage-bg': '--bg',
   '--stage-ink': '--ink',
@@ -9,6 +11,7 @@ export const stageColors: Record<string, string> = {
 
 
 export function previewDocument(code: string) {
+  for (const image of galleryImages) code = code.replaceAll(image.src, image.local);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>

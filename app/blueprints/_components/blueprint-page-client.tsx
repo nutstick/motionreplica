@@ -140,6 +140,9 @@ export function BlueprintPageClient({
                 <p className="detail-kicker">{blueprint.category} blueprint</p>
                 <h1>{blueprint.title}</h1>
                 <p>{blueprint.description}</p>
+                {blueprint.reference && <p className="blueprint-reference">
+                  Inspired by <a href={blueprint.reference.url} target="_blank" rel="noreferrer">{blueprint.reference.author} on X ↗</a>
+                </p>}
               </div>
             </div>
           </motion.section>

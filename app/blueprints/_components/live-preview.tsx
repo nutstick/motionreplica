@@ -6,6 +6,8 @@ import { previewDocument, stageColors } from '../../../lib/preview-document';
 
 
 const hints: Record<string, string> = {
+  gallery: 'Hover a photo to explore. Click, tap, or press Enter to hold it; activate again or press Escape to restore.',
+  player: 'Expand the player to follow the artwork into its larger view. Collapse it or press Escape to return.',
   toast: 'Publish to preview the confirmation. It enters, holds briefly, then slips away.',
   sheet: 'Select Canal walk to open the sheet. Close it or press Escape to slide it away.',
   toggle: 'Click the switch, or focus it and press Space.',

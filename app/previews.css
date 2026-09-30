@@ -1,3 +1,18 @@
+.visual-gallery { background:var(--bg); }
+.visual-gallery::before { display:none; }
+.visual-gallery .focus-demo { width:calc(100% - 40px);max-width:420px; }
+.visual-gallery .focus-viewport { height:200px;overflow:visible;background:transparent; }
+.visual-gallery .focus-grid { padding:22px;grid-auto-rows:48px;gap:4px;grid-template-columns:repeat(6,minmax(0,1fr)); }
+.visual-gallery .focus-card:nth-child(4),.visual-gallery .focus-card:nth-child(5) { grid-column:span 1; }
+.visual-gallery .focus-card { min-height:0;cursor:inherit; }
+.motion-card:hover .visual-gallery .focus-card:not(:nth-child(5)),
+.card-open:focus-visible .visual-gallery .focus-card:not(:nth-child(5)),
+.visual-gallery.is-active .focus-card:not(:nth-child(5)) { filter:blur(2px);opacity:.55; }
+.motion-card:hover .visual-gallery .focus-card:nth-child(5),
+.card-open:focus-visible .visual-gallery .focus-card:nth-child(5),
+.visual-gallery.is-active .focus-card:nth-child(5) { transform:scale(1.65);z-index:2; }
+@media(prefers-reduced-motion:reduce) { .visual-gallery .focus-card { transition:none;filter:none !important; } }
+
 .blueprint-visual {
   position: relative;
   display: grid;
@@ -1056,3 +1071,13 @@
 
 .visual-drag .pickup-context { padding:8px 14px; }
 .visual-drag .pickup-context small { display:none; }
+
+.visual-player { background:var(--visual-b); }
+.specimen-player { --stage-bg:var(--bg); --stage-ink:var(--ink); --stage-grid:var(--line); --stage-muted:var(--muted); --stage-link:var(--brand-deep); pointer-events:none; }
+.specimen-player { position:absolute; width:280px; height:340px; display:flex; align-items:center; justify-content:center; transform:scale(.6); }
+.motion-card:hover .hero-player,.motion-card:focus-within .hero-player,.visual-player.is-active .hero-player { height:340px; }
+.motion-card:hover .player-art,.motion-card:focus-within .player-art,.visual-player.is-active .player-art { transform:translate(45px,10px) scale(1); }
+.motion-card:hover .player-title,.motion-card:focus-within .player-title,.visual-player.is-active .player-title { transform:translate(-52px,183px); }
+.motion-card:hover .player-expand svg,.motion-card:focus-within .player-expand svg,.visual-player.is-active .player-expand svg { transform:rotate(180deg); }
+.motion-card:hover .player-details,.motion-card:focus-within .player-details,.visual-player.is-active .player-details { opacity:1; transform:none; transition-delay:150ms; }
+@media (prefers-reduced-motion:reduce) { .specimen-player * { transition:none !important; } }

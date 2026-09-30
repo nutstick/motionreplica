@@ -6,6 +6,7 @@ import { pickupCode, swipeCode } from './implementations/drag';
 import { sheetCode } from './implementations/layout';
 import { tabsCode } from './implementations/navigation';
 import { themeCode } from './implementations/theme';
+import { galleryCode } from './implementations/gallery';
 import {
   magneticCode,
   rippleCode,
@@ -14,6 +15,7 @@ import { selectionCode } from './implementations/selection';
 import { morphIconCode } from './implementations/icons';
 import { pressCode, copyCode } from './implementations/buttons';
 import { countCode } from './implementations/text';
+import { playerCode } from './implementations/music-player';
 import { toggleCode, menuCode } from './implementations/controls';
 import { motionLibraryStudies } from '../studies.js';
 
@@ -27,6 +29,7 @@ export const codeTargets = [
 export type CodeTarget = (typeof codeTargets)[number];
 
 export type BlueprintSeed = {
+  reference?: { author: string; url: string };
   title: string;
   category: string;
   tags: string;
@@ -70,6 +73,34 @@ export type MotionBlueprint = BlueprintSeed & {
 };
 
 const featuredBlueprints: BlueprintSeed[] = [
+  {
+    title: 'Gallery focus zoom',
+    category: 'Layout',
+    tags: 'layout interaction gallery image zoom hover photography',
+    timing: '500ms',
+    preview: 'gallery',
+    from: 'photo grid',
+    to: 'photo focus',
+    trigger: 'Hover a photo to preview it, or click / tap / press Enter to hold the enlarged state.',
+    frames: 'Rest: photos form a compact grid. 0–240ms: surrounding photos soften to 3px blur and 55% opacity. 0–500ms: the selected image scales up to 1.65 around its original centre, translating only to stay inside the viewport. Leaving: an unpinned photo returns; click, Escape, scroll, or leaving keyboard focus restores a held photo.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description: 'A photo lifts out of its grid as the surrounding images soften. Its original position stays reserved, making the return easy to follow.',
+    reference: { author: 'Harsh Singh', url: 'https://bestdesignsonx.com/haaarshsingh/status/2103461766747590865' },
+  },
+  {
+    title: 'Music player hero expansion',
+    reference: { author: 'zero (@twoclipping)', url: 'https://x.com/twoclipping/status/2103273003555402193' },
+    category: 'Navigation',
+    tags: 'navigation music player shared element hero morph expansion',
+    timing: '500ms',
+    preview: 'player',
+    from: 'mini player',
+    to: 'expanded player',
+    trigger: 'Expand the mini player, then collapse it or press Escape.',
+    frames: 'Rest: artwork sits beside the track title in a 76px mini player. 0–150ms: the same shell expands and the artwork moves toward centre. 150–330ms: the progress details fade in beneath the moving title. 330–500ms: the 160px artwork settles into the expanded player. Collapse reverses the geometry and immediately fades the details.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description: 'A mini player expands around one persistent album cover. The artwork is the hero element linking both states while the title moves and listening details enter.',
+  },
   {
     title: 'Weightless toggle',
     category: 'Interaction',
@@ -144,6 +175,7 @@ const milliseconds = (timing: string) => {
 };
 
 function propertiesFor(preview: string) {
+  if (preview === 'player') return ['height', 'transform', 'opacity'];
   if (['loader', 'menu', 'icon', 'sun', 'check', 'copy'].includes(preview))
     return ['transform', 'opacity'];
   if (
@@ -160,8 +192,51 @@ function propertiesFor(preview: string) {
 }
 
 function buildBreakdown(seed: BlueprintSeed): MotionBreakdown {
+  if (seed.preview === 'gallery') return {
+    intent: seed.description,
+    phases: [
+      'Rest: all photos remain sharp in their original grid slots.',
+      '0–240ms: surrounding tiles soften with blur and opacity.',
+      '0–500ms: the chosen photo enlarges around its centre, with an edge correction to keep it visible.',
+      'Leaving: restore the same photo to its reserved slot and sharpen the surrounding grid.',
+    ],
+    movingElements: ['Selected photo tile', 'Surrounding photo tiles'],
+    animatedProperties: ['transform: translate + scale', 'filter: blur', 'opacity'],
+    durationRationale: 'The 500ms enlargement makes the relationship to the small image readable. The 240ms background softening establishes focus earlier.',
+    easingRationale: 'A quick departure and long ease-out let the image lift confidently and arrive without overshoot.',
+    implementationNotes: [
+      'Measure the tile’s untransformed size and position before setting state. Clamp the enlarged bounds to a 12px viewport inset.',
+      'Reserve the original grid slot and lift the selected tile with z-index; do not reflow neighbouring images.',
+      'Hover previews only for a mouse. Click, tap, Enter, or Space pins the image; activate again or press Escape to restore it.',
+      'Restore on scroll, resize, or focus leaving the grid so geometry cannot become stale.',
+      'Demo photography is from Unsplash. Replace the sample image URLs with your own assets when copying an example.',
+      'The native example uses a three-column touch grid, a 1.3 scale, and opacity dimming in place of web blur.',
+    ],
+    avoid: ['Do not blur the selected image.', 'Do not animate grid dimensions or remove the original slot.', 'Keep lifted images within the viewport and preserve visible keyboard focus.'],
+    reducedMotion: 'Apply the focus state instantly and dim surrounding photos without blur; remove the spatial transition.',
+    accessibility: ['Every photo is a real button with a descriptive label and a minimum 44px target.', 'Expose the enlarged state with aria-pressed on web and accessibilityState on native.', 'Enter and Space hold or restore a photo; Escape restores it without moving keyboard focus.'],
+  };
   const duration = milliseconds(seed.timing);
   const isContinuous = ['loader', 'marquee', 'hotspot'].includes(seed.preview);
+  if (seed.preview === 'player') {
+    return {
+      intent: seed.description,
+      phases: seed.frames.split(/(?=\b(?:Rest|0–|150–|330–))/).map(part => part.trim()).filter(Boolean),
+      movingElements: ['Player shell', 'Persistent album artwork', 'Track title', 'Expand chevron', 'Progress details'],
+      animatedProperties: propertiesFor(seed.preview),
+      durationRationale: '500ms makes the relationship between multiple moving elements readable while updating the chosen state immediately.',
+      easingRationale: 'A quick departure and gradual settle connect both states without bounce. Every spatial element follows the same curve.',
+      implementationNotes: [
+        'Keep one artwork element mounted through expansion and collapse; animate its position and scale from its top-left anchor.',
+        'The shell intentionally animates height because the component footprint changes. Keep the artwork and title on transforms.',
+        'Delay details by 150ms on expansion; fade them immediately on collapse. Do not apply will-change to text or artwork the preview camera scales.',
+        'This blueprint demonstrates player layout. Connect playback and seeking to your application audio state separately.',
+      ],
+      avoid: ['Do not replace or crossfade duplicate album covers.', 'Do not let the expanding artwork obscure the collapse target.'],
+      reducedMotion: 'Apply the selected geometry and final content immediately without translation or scaling.',
+      accessibility: ['Use a 44px expand button with aria-expanded and an updated action label.', 'Support Enter, Space, and Escape; keep focus on the persistent expand button.', 'Hide collapsed details from assistive technology.'],
+    };
+  }
   return {
     intent: seed.description,
     phases: seed.frames
@@ -213,6 +288,7 @@ function buildPrompt(seed: BlueprintSeed, breakdown: MotionBreakdown) {
 
 Intent
 ${breakdown.intent}
+${seed.reference ? `\nDesign reference\nInspired by ${seed.reference.author}: ${seed.reference.url}\nUse your own imagery and retain attribution when sharing the study.\n` : ''}
 
 Frame analysis
 ${seed.frames}
@@ -355,6 +431,8 @@ export function PlusClose() {
 const patternImplementations: Partial<
   Record<string, (seed: BlueprintSeed) => Record<CodeTarget, string>>
 > = {
+  'Gallery focus zoom': galleryCode,
+  'Music player hero expansion': playerCode,
   'Inline validation shake': validationCode,
   'Drag handle pickup': pickupCode,
   'Swipe action reveal': swipeCode,

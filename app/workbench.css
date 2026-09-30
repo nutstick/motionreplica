@@ -441,6 +441,9 @@
   border: 0;
   background: var(--studio-stage);
 }
+.live-preview[data-preview="gallery"] iframe { height:440px; }
+.blueprint-title-row > div > p.blueprint-reference { margin-top:12px;font-size:13px; }
+@media(max-width:600px) { .live-preview[data-preview="gallery"] iframe { height:380px; } }
 .live-preview-footer {
   padding: 0 16px 12px;
 }

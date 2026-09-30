@@ -148,10 +148,15 @@ async function record({ source, slug }: { source: string; slug: string }) {
   } finally { iframe.remove(); }
 }
 
-const output: Record<string, MotionTake> = {};
+const requestedSlug = process.env.MOTION_BLUEPRINT_SLUG;
+const targets = requestedSlug ? blueprints.filter(item => item.slug === requestedSlug) : blueprints;
+if (!targets.length) throw new Error(`Unknown blueprint: ${requestedSlug}`);
+const output: Record<string, MotionTake> = requestedSlug
+  ? await Bun.file('lib/generated/motion-takes.json').json()
+  : {};
 await browser(['open', process.env.MOTION_PREVIEW_URL ?? 'http://localhost:3000']);
 try {
-  for (const blueprint of blueprints) {
+  for (const blueprint of targets) {
     const source = previewDocument(blueprint.code['html-css']);
     const result = await browser(['eval', '--stdin'], `(${record.toString()})(${JSON.stringify({source, slug: blueprint.slug})})`);
     const tracks = JSON.parse(result) as MotionTrack[];

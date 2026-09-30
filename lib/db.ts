@@ -87,6 +87,7 @@ function hydrate(row: BlueprintRow): MotionBlueprint {
   ) as Record<CodeTarget, string>;
   return {
     slug: row.slug,
+    ...(blueprintBySlug.get(row.slug)?.reference ? { reference: blueprintBySlug.get(row.slug)!.reference } : {}),
     motion: blueprintBySlug.get(row.slug)!.motion,
     implementationKind: implementationKindFor(row.title),
     title: row.title,
