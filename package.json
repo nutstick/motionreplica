@@ -12,16 +12,15 @@
     "dev": "bun --bun next dev",
     "build": "bun --bun next build",
     "start": "bun --bun next start",
-    "premcp": "bun run db:seed",
     "mcp": "bun mcp/server.ts",
-    "pretest:mcp": "bun run db:seed",
     "test:mcp": "bun scripts/test-mcp.ts",
     "typecheck": "bun --bun next typegen && tsc --noEmit",
     "test:catalogue": "bun scripts/test-catalogue.ts",
     "test:web-examples": "bun scripts/test-web-examples.ts",
     "motion:generate": "bun scripts/generate-motion-takes.ts",
     "test:motion": "bun scripts/test-motion-takes.ts",
-    "prebuild": "bun run test:motion"
+    "prebuild": "bun run test:motion",
+    "test:mcp:http": "bun scripts/test-mcp.ts --http"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "^2.0.0",

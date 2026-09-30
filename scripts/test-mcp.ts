@@ -1,14 +1,27 @@
 import assert from 'node:assert/strict';
-import { Client } from '@modelcontextprotocol/client';
+import { Client, StreamableHTTPClientTransport, type FetchLike } from '@modelcontextprotocol/client';
+import { POST, GET, DELETE } from '../app/mcp/route';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { blueprints, codeTargets, searchBlueprints } from '../lib/blueprints';
 
-const transport = new StdioClientTransport({
-  command: process.execPath,
-  args: ['mcp/server.ts'],
-  cwd: process.cwd(),
-  stderr: 'pipe',
-});
+const remoteUrl = process.env.MOTION_BLUEPRINT_MCP_URL;
+const useHttp = process.argv.includes('--http') || Boolean(remoteUrl);
+const endpoint = new URL(remoteUrl ?? 'http://127.0.0.1/mcp');
+const routeFetch: FetchLike = async (input, init) => {
+  const request = new Request(input, init);
+  if (request.method === 'POST') return POST(request);
+  if (request.method === 'DELETE') return DELETE();
+  return GET();
+};
+const httpFetch = remoteUrl ? fetch : routeFetch;
+const transport = useHttp
+  ? new StreamableHTTPClientTransport(endpoint, { fetch: httpFetch })
+  : new StdioClientTransport({
+      command: process.execPath,
+      args: ['mcp/server.ts'],
+      cwd: process.cwd(),
+      stderr: 'pipe',
+    });
 const client = new Client({ name: 'motion-blueprint-test', version: '0.1.0' });
 
 async function call(name: string, args: Record<string, unknown> = {}) {
@@ -19,6 +32,13 @@ async function call(name: string, args: Record<string, unknown> = {}) {
 }
 
 try {
+  if (useHttp && !remoteUrl) {
+    assert.equal((await httpFetch(endpoint)).status, 405);
+    assert.equal((await httpFetch(endpoint, { method: 'DELETE' })).status, 405);
+    assert.equal((await httpFetch(endpoint, {
+      method: 'POST', headers: { Origin: 'https://untrusted.example' },
+    })).status, 403);
+  }
   await client.connect(transport);
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((tool) => tool.name).sort(), [
@@ -89,7 +109,7 @@ try {
   });
   assert.equal(missing.isError, true);
   console.log(
-    `MCP verified: ${blueprints.length} records, ${blueprints.length * codeTargets.length} code examples, category search, limits, and missing records.`,
+    `MCP (${useHttp ? 'HTTP' : 'stdio'}) verified: ${blueprints.length} records, ${blueprints.length * codeTargets.length} code examples, category search, limits, and missing records.`,
   );
 } finally {
   await client.close();
