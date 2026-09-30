@@ -16,19 +16,6 @@ const filters = [
   'text',
 ] as const;
 const savedKey = 'motion-blueprint-saved';
-const mcpConfig = JSON.stringify(
-  {
-    mcpServers: {
-      'motion-blueprint': {
-        command: 'bun',
-        args: ['run', 'mcp'],
-        cwd: '/absolute/path/to/Animation Library',
-      },
-    },
-  },
-  null,
-  2,
-);
 
 export function BlueprintLibrary({
   blueprints,
@@ -40,6 +27,15 @@ export function BlueprintLibrary({
   const [savedOnly, setSavedOnly] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
   const [storageMessage, setStorageMessage] = useState('');
+  const [mcpUrl, setMcpUrl] = useState('');
+  const mcpConfig = mcpUrl
+    ? JSON.stringify({ mcpServers: { 'motion-blueprint': { url: mcpUrl } } }, null, 2)
+    : '';
+
+  useEffect(() => {
+    const siteUrl = process.env.NEXT_PUBLIC_URL?.trim() || window.location.origin;
+    setMcpUrl(new URL('/mcp', siteUrl).href);
+  }, []);
 
   useEffect(() => {
     try {
@@ -247,18 +243,17 @@ export function BlueprintLibrary({
               specifications, prompts, and code.
             </p>
             <p className="mcp-instructions">
-              Install this project with <code>bun install</code>. Add this
-              configuration to your MCP client and replace <code>cwd</code> with
-              your local project path.
+              Add this configuration to your MCP client, or use the endpoint URL
+              in clients that ask for a remote server address.
             </p>
           </div>
           <div className="mcp-connect">
             <div className="code-toolbar">
               <span>MCP configuration</span>
-              <CopyButton text={mcpConfig} label="Copy config" />
+              {mcpConfig && <CopyButton text={mcpConfig} label="Copy config" />}
             </div>
             <pre>
-              <code>{mcpConfig}</code>
+              <code>{mcpConfig || 'Loading configuration…'}</code>
             </pre>
           </div>
         </section>

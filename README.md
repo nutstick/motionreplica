@@ -17,7 +17,7 @@ Open [localhost:3000](http://localhost:3000). The website renders the catalogue 
 
 Connect `nutstick/motion-blueprint` in the existing Vercel project's **Settings → Git** (or import the repository as a new project). Use the repository root (`.`) and `main` as the production branch. `vercel.json` selects Next.js, installs dependencies from the committed Bun lockfile, and runs the production build. Leave the output directory at the framework default.
 
-The website needs no environment variables or database. `.vercel/` remains local and ignored; Git integration is configured in Vercel, not stored in this repository. The current MCP server is local-only and is not deployed as a remote endpoint by this configuration.
+The website needs no required environment variables or database. `.vercel/` remains local and ignored; Git integration is configured in Vercel, not stored in this repository. The read-only remote MCP endpoint is deployed with the website at `/mcp`. It uses the source catalogue directly and requires no SQLite database.
 
 The build includes saved-motion verification and rejects stale takes. Generated particle coordinates use fixed decimal precision so source hashes stay stable across JavaScript runtimes. After changing an example or the preview document, regenerate and commit the saved takes before deploying.
 
@@ -42,11 +42,46 @@ Set `MOTION_PREVIEW_URL` if the dev server is not on port 3000. Generation uses 
 
 ## MCP
 
+### Remote (recommended)
+
+After deploying the website, copy the generated configuration from **Connect your agent**. It connects to the website’s `/mcp` endpoint using Streamable HTTP. Users need only this URL; they do not need Bun, a local checkout, or SQLite. The endpoint serves the same public catalogue as the website without authentication.
+
+The website automatically uses the current browser origin, including localhost, preview deployments, and custom domains. To always advertise a specific public origin, set the optional `NEXT_PUBLIC_URL` in `.env.local` or your deployment settings:
+
+```dotenv
+NEXT_PUBLIC_URL=https://your-site.example
+```
+
+Use an absolute `http://` or `https://` URL. The website appends `/mcp`. Rebuild after changing this variable because Next.js includes `NEXT_PUBLIC_*` values in the browser bundle at build time. MCP clients receive the resolved URL when you copy the configuration; `${NEXT_PUBLIC_URL}` in a client config does not read the website’s environment.
+
+For clients that accept JSON MCP configuration (the website fills in the URL automatically):
+
+```json
+{
+  "mcpServers": {
+    "motion-blueprint": {
+      "url": "https://YOUR_DEPLOYED_DOMAIN/mcp"
+    }
+  }
+}
+```
+
+For Codex, use TOML in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.motion-blueprint]
+url = "https://YOUR_DEPLOYED_DOMAIN/mcp"
+```
+
+The endpoint is stateless: requests use POST, and GET/DELETE return 405 because it does not keep sessions or background event streams.
+
+### Local development
+
 ```sh
 bun run mcp
 ```
 
-The `premcp` script seeds SQLite from the same source catalogue before starting the stdio server. Four read-only tools are available:
+The stdio server reads the same source catalogue as the website and remote endpoint. Four read-only tools are available:
 
 - `search_motion_blueprints`
 - `get_motion_blueprint`
@@ -67,7 +102,7 @@ Add this to your MCP client configuration, replacing `cwd` with this project's a
 }
 ```
 
-SQLite uses `blueprints` and `blueprint_code` tables. Set `MOTION_BLUEPRINT_DB` to use another database file. Run `bun run db:seed` to refresh an existing database manually.
+An optional SQLite export is available through `bun run db:seed`. Set `MOTION_BLUEPRINT_DB` to choose its file location. Neither MCP transport uses this export.
 
 ## Verification
 
@@ -76,10 +111,11 @@ bun run typecheck
 bun run test:catalogue
 bun run test:web-examples
 bun run test:mcp
+bun run test:mcp:http
 bun run build
 ```
 
-The catalogue check requires dedicated implementations, unique route slugs, and valid generated TSX/JavaScript syntax. The web-example check typechecks all 40 React and shadcn snippets against the installed React/Motion versions, using native-element props for the app-owned shadcn components. The MCP test checks every record and all 100 code examples against the website source, plus category searches, result limits, and missing-record handling. The build prerenders all blueprint pages.
+The catalogue check requires dedicated implementations, unique route slugs, and valid generated TSX/JavaScript syntax. The web-example check typechecks all React and shadcn snippets against the installed React/Motion versions, using native-element props for the app-owned shadcn components. Both MCP transport tests check every record and all code examples against the website source, plus category searches, result limits, and missing-record handling. The build prerenders all blueprint pages. Set `MOTION_BLUEPRINT_MCP_URL=https://YOUR_DEPLOYED_DOMAIN/mcp` when running `bun run test:mcp:http` to verify a deployed endpoint against the current source catalogue.
 
 For isolated browser checks:
 
@@ -102,6 +138,8 @@ The unified inspector has a separate browser regression check: open `/blueprints
 - `lib/blueprints.ts` and `studies.js`: catalogue content and implementation registry.
 - `lib/implementations/`: dedicated source examples grouped by interaction.
 - `lib/icon-shapes.ts`: shared SVG geometry for previews and copied examples.
-- `mcp/server.ts` and `lib/db.ts`: MCP transport and seeded SQLite catalogue.
+- `mcp/blueprint-server.ts`: shared MCP tools backed by the source catalogue.
+- `app/mcp/route.ts` and `mcp/server.ts`: remote HTTP and local stdio transports.
+- `lib/db.ts`: optional SQLite catalogue export.
 
 `index.html` is the original standalone prototype, retained as a historical reference. Next.js does not serve it. New product work belongs in `app/`.
