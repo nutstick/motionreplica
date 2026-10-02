@@ -13,5 +13,5 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default async function Page({ params }: PageProps) {
-  return <BlueprintPageClient {...blueprintPageData((await params).slug)} />;
+  return <BlueprintPageClient {...await blueprintPageData((await params).slug)} />;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { blueprintBySlug, blueprints } from '../../../lib/blueprints';
+import { formatBlueprintCode } from '../../../lib/format-blueprint-code';
 
 export function blueprintMetadata(slug: string): Metadata {
   const blueprint = blueprintBySlug.get(slug);
@@ -10,7 +11,7 @@ export function blueprintMetadata(slug: string): Metadata {
   } : { title: 'Blueprint not found | Motion Blueprint' };
 }
 
-export function blueprintPageData(slug: string) {
+export async function blueprintPageData(slug: string) {
   const blueprint = blueprintBySlug.get(slug);
   if (!blueprint) notFound();
 
@@ -29,5 +30,5 @@ export function blueprintPageData(slug: string) {
       to: item.to,
     }));
 
-  return { blueprint, recommendations };
+  return { blueprint, recommendations, formattedCode: await formatBlueprintCode(blueprint.code) };
 }

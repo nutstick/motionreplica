@@ -22,14 +22,13 @@ const tabs: { key: ImplementationTab; label: string; filename: string }[] = [
   { key: 'prompt', label: 'Prompt', filename: 'prompt.md' },
 ];
 
-function tabSource(blueprint: MotionBlueprint, tab: ImplementationTab) {
-  return tab === 'prompt' ? blueprint.prompt : blueprint.code[tab];
-}
-
-export function BuildSection({ blueprint }: { blueprint: MotionBlueprint }) {
+export function BuildSection({ blueprint, formattedCode }: {
+  blueprint: MotionBlueprint;
+  formattedCode: MotionBlueprint['code'];
+}) {
   const [tab, setTab] = useState<ImplementationTab>('html-css');
   const reduceMotion = useReducedMotion();
-  const source = tabSource(blueprint, tab);
+  const source = tab === 'prompt' ? blueprint.prompt : formattedCode[tab];
   const activeTab = tabs.find((item) => item.key === tab) ?? tabs[0];
 
   return (

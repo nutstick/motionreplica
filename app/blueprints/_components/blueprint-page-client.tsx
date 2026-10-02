@@ -107,11 +107,13 @@ function Breakdown({ blueprint }: { blueprint: MotionBlueprint }) {
 
 export type BlueprintPageClientProps = {
   blueprint: MotionBlueprint;
+  formattedCode: MotionBlueprint['code'];
   recommendations: Recommendation[];
 };
 
 export function BlueprintPageClient({
   blueprint,
+  formattedCode,
   recommendations,
 }: BlueprintPageClientProps) {
   const reduceMotion = useReducedMotion();
@@ -148,7 +150,7 @@ export function BlueprintPageClient({
           </motion.section>
 
           <PreviewWorkbench key={blueprint.slug} blueprint={blueprint} />
-          <BuildSection blueprint={blueprint} />
+          <BuildSection blueprint={blueprint} formattedCode={formattedCode} />
 
           <motion.section
             className="blueprint-breakdown"
