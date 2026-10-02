@@ -28,6 +28,7 @@ export async function blueprintPageData(slug: string) {
       preview: item.preview,
       from: item.from,
       to: item.to,
+      code: { 'html-css': item.code['html-css'] },
     }));
 
   return { blueprint, recommendations, formattedCode: await formatBlueprintCode(blueprint.code) };

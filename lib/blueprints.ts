@@ -526,6 +526,12 @@ export const blueprintCards: BlueprintCard[] = blueprints.map(
   }),
 );
 
+export type BlueprintGalleryCard = BlueprintCard & { code: Pick<MotionBlueprint['code'], 'html-css'> };
+export const blueprintGalleryCards: BlueprintGalleryCard[] = blueprintCards.map(card => ({
+  ...card,
+  code: { 'html-css': blueprintBySlug.get(card.slug)!.code['html-css'] },
+}));
+
 export function findBlueprint(query: string) {
   const normalized = query.toLowerCase().trim();
   return (

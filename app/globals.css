@@ -238,6 +238,15 @@ main {
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
+.library-count {
+  display: inline-grid;
+  min-width: 2ch;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.library-count > span {
+  grid-area: 1 / 1;
+}
 .search {
   position: relative;
   display: block;
@@ -299,9 +308,26 @@ main {
   margin-bottom: 24px;
 }
 .filters {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+.filter-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: 6px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.filter span {
+  position: relative;
+}
+.filters[data-indicator-ready='true'] .filter[aria-pressed='true'] {
+  background: transparent;
 }
 .filter,
 .saved-filter {
@@ -331,6 +357,7 @@ main {
   font-variant-numeric: tabular-nums;
 }
 .gallery {
+  --columns: 4;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 30px 20px;
@@ -338,6 +365,37 @@ main {
 .motion-card {
   position: relative;
   min-width: 0;
+}
+.masonry-gallery { position: relative; align-items: start; }
+.masonry-gallery .motion-card .blueprint-visual {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: var(--preview-ratio, 1);
+}
+.hero-flight {
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+  background: var(--surface);
+}
+.masonry-gallery .blueprint-visual {
+  transform-origin: center;
+  transition: transform 500ms cubic-bezier(.22, 1, .36, 1), filter 240ms ease-out, opacity 240ms ease-out;
+}
+.masonry-gallery .motion-card[data-focused='true'] .blueprint-visual {
+  transform: translateY(-4px) scale(1.045);
+  filter: none;
+}
+.masonry-gallery .motion-card[data-returning] .blueprint-visual { transform: none; transition: none; }
+.masonry-gallery[data-focusing='true'] .motion-card:not([data-focused]) .blueprint-visual {
+  filter: blur(2px);
+  opacity: .6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .masonry-gallery .blueprint-visual { transition: none; }
+  .masonry-gallery .motion-card[data-focused='true'] .blueprint-visual { transform: none; }
+  .masonry-gallery[data-focusing='true'] .motion-card:not([data-focused]) .blueprint-visual { filter: none; opacity: 1; }
 }
 .card-open {
   display: block;
@@ -496,6 +554,31 @@ main {
   color: white;
   background: var(--visual-b);
 }
+.preview-canvas.blueprint-visual,
+.preview-canvas { position: relative; overflow: hidden; background: var(--bg); }
+.preview-canvas-layer {
+  position: fixed; overflow: hidden; z-index: 1;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--line) .8px, transparent .8px);
+  background-size: 20px 20px;
+}
+.preview-canvas-layer[data-gallery='true'] { pointer-events: none; }
+.preview-canvas.blueprint-visual { box-shadow: inset 0 0 0 1px var(--line); }
+.preview-canvas-layer::after {
+  content: ''; position: absolute; inset: 0; border: 1px solid var(--line);
+  border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 180ms ease-out;
+}
+.preview-canvas-layer[data-gallery='true']::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .preview-canvas-layer::after { transition: none; } }
+.preview-canvas-layer[data-focused='true'] { z-index: 2; }
+.preview-canvas-layer.hero-flight { z-index: 100; pointer-events: none; }
+.preview-canvas-layer iframe {
+  position: absolute; left: 50%; top: 50%; border: 0; display: block;
+  max-width: none; max-height: none; transform-origin: center;
+  background: transparent;
+}
+.preview-canvas-layer[data-gallery='true'] iframe { pointer-events: none; }
+.preview-canvas.blueprint-visual::before { display: none; }
 .blueprint-visual::before {
   display: none;
 }
@@ -659,11 +742,13 @@ main {
 
 @media (max-width: 1100px) {
   .gallery {
+    --columns: 3;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 800px) {
   .gallery {
+    --columns: 2;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .intro {
@@ -727,6 +812,7 @@ main {
     gap: 8px;
   }
   .gallery {
+    --columns: 1;
     grid-template-columns: 1fr;
     gap: 28px;
   }

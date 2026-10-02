@@ -370,6 +370,7 @@
 
 /* Compact motion inspector. */
 .interactive-inspector {
+  --studio-radius: 12px;
   --motion-track-1: var(--brand-deep);
   --motion-track-2: color-mix(in oklch, var(--accent), var(--ink) 45%);
   --motion-track-3: color-mix(in oklch, var(--yellow), var(--ink) 45%);
@@ -382,7 +383,7 @@
   color: var(--studio-text);
   background: var(--studio-bg);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--studio-radius);
   overflow: hidden;
 }
 .live-preview {
@@ -405,6 +406,18 @@
   font-weight: 500;
   color: var(--muted);
 }
+.stage-heading { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.playground-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  color: var(--studio-muted);
+  text-decoration: none;
+  background: var(--studio-stage);
+}
+.playground-close:hover { background: var(--raised); color: var(--studio-text); }
 .stage-tools {
   display: flex;
   gap: 4px;
@@ -775,3 +788,51 @@ html[data-theme='dark'] .capture-play {
 .live-preview[data-preview="sheet"] iframe { height: 340px; }
 
 .live-preview[data-preview="drag"] iframe { height:400px; }
+
+/* The canvas and its inspector stay visible while reference material scrolls. */
+.blueprint-page-shell { overflow: clip; }
+.sidebar-flight { position: fixed; inset: 0; overflow: clip; pointer-events: none; z-index: 90; }
+.blueprint-page-shell .blueprint-page-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(380px, 1fr);
+  width: 100%;
+  height: 100dvh;
+  padding: 0;
+}
+.playground-column { min-width: 0; min-height: 0; padding: 16px; }
+.playground-column .interactive-inspector {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.playground-column .live-preview { flex: 1; min-height: 180px; display: flex; flex-direction: column; }
+.playground-column .live-preview > .preview-canvas {
+  flex: 1; min-height: 0;
+  border-radius: calc(var(--studio-radius) - 1px) calc(var(--studio-radius) - 1px) 0 0;
+}
+.playground-column .live-preview .preview-canvas iframe { flex: none; min-height: 0; }
+.playground-column .live-preview-footer { flex: none; }
+.playground-column .captured-timeline { flex: none; max-height: 40%; overflow: auto; }
+.blueprint-details-column { min-width: 0; overflow: auto; padding: 0 28px 32px; border-left: 1px solid var(--line); }
+.blueprint-details-column .site-header { height: auto; min-height: 72px; padding: 16px 0; flex-wrap: wrap; gap: 14px; }
+.blueprint-details-column .site-nav { order: 3; width: 100%; margin: 0; }
+.blueprint-details-column .blueprint-page-intro { margin: 20px 0 32px; }
+.blueprint-details-column .blueprint-page-intro h1 { font-size: 2rem; }
+.blueprint-details-column .blueprint-title-row > div > p:not(.detail-kicker) { font-size: 14px; }
+.blueprint-details-column .blueprint-build,
+.blueprint-details-column .blueprint-breakdown { margin-top: 28px; padding-top: 24px; }
+.blueprint-details-column .section-heading { gap: 12px; }
+.blueprint-details-column .section-heading h2,
+.blueprint-details-column .recommendations-heading h2 { font-size: 20px; }
+.blueprint-details-column .breakdown-panel { grid-template-columns: 1fr; gap: 0; }
+.blueprint-details-column .blueprint-recommendations { width: 100%; margin: 28px 0 0; padding: 24px 0 0; }
+.blueprint-details-column .recommendations-grid { grid-template-columns: 1fr; }
+.blueprint-details-column .recommendations-heading { flex-wrap: wrap; gap: 12px; }
+.blueprint-details-column .code-tabs { overflow-x: auto; }
+.blueprint-details-column .code-tab { flex-shrink: 0; }
+.blueprint-details-column .timeline-phases { flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .blueprint-page-shell .blueprint-page-main { display: block; height: auto; }
+  .playground-column { height: min(680px, 75dvh); min-height: 360px; padding: 12px; }
+  .blueprint-details-column { overflow: visible; border-left: 0; padding: 0 20px 32px; }
+}

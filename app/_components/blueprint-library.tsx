@@ -1,11 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
-import type { BlueprintCard } from '../../lib/blueprints';
+import type { BlueprintGalleryCard } from '../../lib/blueprints';
 import { BlueprintGalleryVisual } from './blueprint-gallery-visual';
 import { SiteHeader } from './site-header';
 import { CopyButton } from './copy-button';
+import { MasonryCard, MasonryGallery, previewRatio } from './masonry-gallery';
+import { useGalleryNavigation } from './gallery-navigation';
 
 const filters = [
   'all',
@@ -20,11 +23,12 @@ const savedKey = 'motion-blueprint-saved';
 export function BlueprintLibrary({
   blueprints,
 }: {
-  blueprints: BlueprintCard[];
+  blueprints: BlueprintGalleryCard[];
 }) {
-  const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<string>('all');
-  const [savedOnly, setSavedOnly] = useState(false);
+  const { library, setLibrary } = useGalleryNavigation();
+  const { query, filter, savedOnly } = library;
+  const setQuery = (query: string) => setLibrary({ ...library, query });
+  const setFilter = (filter: string) => setLibrary({ ...library, filter });
   const [saved, setSaved] = useState<string[]>([]);
   const [storageMessage, setStorageMessage] = useState('');
   const [mcpUrl, setMcpUrl] = useState('');
@@ -36,6 +40,24 @@ export function BlueprintLibrary({
     const siteUrl = process.env.NEXT_PUBLIC_URL?.trim() || window.location.origin;
     setMcpUrl(new URL('/mcp', siteUrl).href);
   }, []);
+  const reducedMotion = useReducedMotion();
+  const filtersRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const container = filtersRef.current;
+    if (!container) return;
+    const measure = () => {
+      const active = container.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+      if (!active) return;
+      setIndicator({ x: active.offsetLeft, y: active.offsetTop, width: active.offsetWidth, height: active.offsetHeight });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    container.querySelectorAll('button').forEach(button => observer.observe(button));
+    return () => observer.disconnect();
+  }, [filter]);
 
   useEffect(() => {
     try {
@@ -103,9 +125,24 @@ export function BlueprintLibrary({
           <div className="toolbar">
             <div className="library-heading">
               <h2 id="library-title">The library</h2>
-              <span role="status">
-                {visible.length}{' '}
-                {visible.length === 1 ? 'blueprint' : 'blueprints'}
+              <span role="status" aria-atomic="true">
+                <span className="sr-only">{visible.length} {visible.length === 1 ? 'blueprint' : 'blueprints'}</span>
+                <span aria-hidden="true">
+                  <span className="library-count">
+                    <AnimatePresence initial={false}>
+                      <motion.span
+                        key={visible.length}
+                        initial={{ opacity: 0, y: reducedMotion ? 0 : '65%' }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: reducedMotion ? 0 : '-65%' }}
+                        transition={{ duration: reducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        {visible.length}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>{' '}
+                  {visible.length === 1 ? 'blueprint' : 'blueprints'}
+                </span>
               </span>
             </div>
             <label className="search">
@@ -133,9 +170,20 @@ export function BlueprintLibrary({
           <div className="library-controls">
             <div
               className="filters"
+              ref={filtersRef}
+              data-indicator-ready={indicator !== null}
               role="group"
               aria-label="Filter by category"
             >
+              {indicator && (
+                <motion.span
+                  className="filter-indicator"
+                  aria-hidden="true"
+                  initial={false}
+                  animate={{ ...indicator, scaleX: reducedMotion ? 1 : [1, 1.25, 1] }}
+                  transition={{ duration: reducedMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+                />
+              )}
               {filters.map((item) => (
                 <button
                   className="filter"
@@ -144,9 +192,9 @@ export function BlueprintLibrary({
                   aria-pressed={filter === item}
                   onClick={() => setFilter(item)}
                 >
-                  {item === 'all'
+                  <span>{item === 'all'
                     ? 'All motion'
-                    : item[0].toUpperCase() + item.slice(1)}
+                    : item[0].toUpperCase() + item.slice(1)}</span>
                 </button>
               ))}
             </div>
@@ -154,7 +202,7 @@ export function BlueprintLibrary({
               className="saved-filter"
               type="button"
               aria-pressed={savedOnly}
-              onClick={() => setSavedOnly((value) => !value)}
+              onClick={() => setLibrary({ ...library, savedOnly: !savedOnly })}
             >
               Saved <span>{saved.length}</span>
             </button>
@@ -164,9 +212,9 @@ export function BlueprintLibrary({
               {storageMessage}
             </p>
           )}
-          <div className="gallery">
+          <MasonryGallery>
             {visible.map((blueprint) => (
-              <article className="motion-card" key={blueprint.slug}>
+              <MasonryCard className="motion-card" key={blueprint.slug} style={{ '--preview-ratio': previewRatio(blueprint.preview) } as CSSProperties}>
                 <Link
                   className="card-open"
                   href={`/blueprints/${blueprint.slug}`}
@@ -202,9 +250,9 @@ export function BlueprintLibrary({
                     <path d="M6 4h12v17l-6-4-6 4Z" />
                   </svg>
                 </button>
-              </article>
+              </MasonryCard>
             ))}
-          </div>
+          </MasonryGallery>
           {visible.length === 0 && (
             <div className="no-results">
               <h3>
@@ -220,9 +268,7 @@ export function BlueprintLibrary({
               <button
                 type="button"
                 onClick={() => {
-                  setQuery('');
-                  setFilter('all');
-                  setSavedOnly(false);
+                  setLibrary({ query: '', filter: 'all', savedOnly: false });
                 }}
               >
                 Show all blueprints

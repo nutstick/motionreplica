@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
+import { GalleryNavigation } from './_components/gallery-navigation';
+import { PreviewCanvasProvider } from './_components/preview-canvas';
 
 export const metadata: Metadata = {
   title: 'Motion Blueprint | Reusable interface motion',
@@ -31,7 +33,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
-      <body>{children}</body>
+      <body><PreviewCanvasProvider><GalleryNavigation>{children}</GalleryNavigation></PreviewCanvasProvider></body>
     </html>
   );
 }

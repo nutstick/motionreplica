@@ -13,7 +13,7 @@ import { BuildSection } from './build-section';
 type Recommendation = Pick<
   MotionBlueprint,
   'slug' | 'title' | 'category' | 'timing' | 'preview' | 'from' | 'to'
->;
+> & { code: Pick<MotionBlueprint['code'], 'html-css'> };
 
 function Breakdown({ blueprint }: { blueprint: MotionBlueprint }) {
   const phases = blueprint.breakdown.phases.length
@@ -119,7 +119,14 @@ export function BlueprintPageClient({
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault();
+      document.querySelector<HTMLAnchorElement>('.playground-close')?.click();
+    };
+    document.addEventListener('keydown', escape);
+    return () => document.removeEventListener('keydown', escape);
   }, [blueprint.slug]);
 
   return (
@@ -128,9 +135,22 @@ export function BlueprintPageClient({
         <a className="skip-link" href="#blueprint-content">
           Skip to blueprint
         </a>
-        <SiteHeader />
-
         <main className="blueprint-page-main" id="blueprint-content">
+          <div className="playground-column">
+            <PreviewWorkbench key={blueprint.slug} blueprint={blueprint} />
+          </div>
+          <motion.div
+            className="blueprint-details-column"
+            key={blueprint.slug}
+            initial={reduceMotion ? false : { opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.36,
+              delay: reduceMotion ? 0 : 0.16,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+          <SiteHeader />
           <motion.section className="blueprint-page-intro">
             <nav className="blueprint-breadcrumb" aria-label="Breadcrumb">
               <Link href="/#library">Blueprints</Link>
@@ -140,7 +160,7 @@ export function BlueprintPageClient({
             <div className="blueprint-title-row">
               <div>
                 <p className="detail-kicker">{blueprint.category} blueprint</p>
-                <h1>{blueprint.title}</h1>
+                <h1 tabIndex={-1}>{blueprint.title}</h1>
                 <p>{blueprint.description}</p>
                 {blueprint.reference && <p className="blueprint-reference">
                   Inspired by <a href={blueprint.reference.url} target="_blank" rel="noreferrer">{blueprint.reference.author} on X ↗</a>
@@ -149,7 +169,6 @@ export function BlueprintPageClient({
             </div>
           </motion.section>
 
-          <PreviewWorkbench key={blueprint.slug} blueprint={blueprint} />
           <BuildSection blueprint={blueprint} formattedCode={formattedCode} />
 
           <motion.section
@@ -168,8 +187,6 @@ export function BlueprintPageClient({
             </div>
             <Breakdown blueprint={blueprint} />
           </motion.section>
-        </main>
-
         <section
           className="blueprint-recommendations"
           aria-labelledby="recommendations-heading"
@@ -203,6 +220,8 @@ export function BlueprintPageClient({
             ))}
           </div>
         </section>
+          </motion.div>
+        </main>
       </motion.div>
     </MotionConfig>
   );

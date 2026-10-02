@@ -3,6 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MotionTrack } from '../../../lib/motion-take';
 
+// A scrubbed view stays visible while its persistent canvas travels back to the card.
+const retainedInspections = new WeakMap<Document, () => void>();
+function releaseInspection(doc: Document) {
+  retainedInspections.get(doc)?.();
+  retainedInspections.delete(doc);
+}
+
 // Definitions are generated once from the examples, not measured during use.
 // Playback is visual-only: it never clicks a control, copies text, or commits a hold.
 export function useMotionPlayer(doc: Document | null, tracks: MotionTrack[]) {
@@ -48,12 +55,14 @@ export function useMotionPlayer(doc: Document | null, tracks: MotionTrack[]) {
   }, [total, updateProgress]);
 
   useEffect(() => {
-    if (!doc?.defaultView) return;
+    if (!doc?.defaultView || !doc.documentElement) return;
     stopClock();
     clearCopies();
     updateProgress(0);
     const reduced = doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
     const begin = () => {
+      if (doc.defaultView?.frameElement?.hasAttribute('data-travelling')) return;
+      releaseInspection(doc);
       if (!inspecting.current) return;
       stopClock();
       clearCopies();
@@ -96,7 +105,12 @@ export function useMotionPlayer(doc: Document | null, tracks: MotionTrack[]) {
     reduced.addEventListener('change', reset);
     if (!reduced.matches && tracks.some(track => track.loop)) runClock(0, true, true);
     return () => {
-      stopClock(); clearCopies(); theme.disconnect(); loopState.disconnect();
+      stopClock();
+      if (copies.current.length && doc.defaultView?.frameElement?.hasAttribute('data-travelling')) {
+        copies.current.forEach(animation => animation.pause());
+        retainedInspections.set(doc, clearCopies);
+      } else clearCopies();
+      theme.disconnect(); loopState.disconnect();
       reduced.removeEventListener('change', reset);
       inputEvents.forEach(type => doc.removeEventListener(type, begin, true));
       motionEvents.forEach(type => doc.removeEventListener(type, onMotion, true));
@@ -105,6 +119,7 @@ export function useMotionPlayer(doc: Document | null, tracks: MotionTrack[]) {
 
   const prepare = useCallback(() => {
     if (!doc?.defaultView || inspecting.current) return;
+    releaseInspection(doc);
     inspecting.current = true;
     // One-time pause on explicit inspection, never continuous effect discovery.
     doc.getAnimations().forEach(animation => {
