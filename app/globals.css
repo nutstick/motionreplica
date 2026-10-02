@@ -455,6 +455,33 @@ main {
 .save-button[aria-pressed='true'] {
   color: var(--brand-deep);
 }
+.save-button-symbol {
+  overflow: visible;
+  transform-origin: center;
+}
+.save-button-fill {
+  fill: currentColor;
+  clip-path: inset(0 0 100%);
+  transition: clip-path 150ms cubic-bezier(.16, 1, .3, 1);
+}
+.save-button[aria-pressed='true'] .save-button-fill {
+  clip-path: inset(0);
+  transition-delay: 90ms;
+}
+.save-button[aria-pressed='true'] .save-button-symbol {
+  animation: save-button-pop 240ms ease-out;
+}
+@keyframes save-button-pop {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .save-button[aria-pressed] .save-button-symbol,
+  .save-button[aria-pressed] .save-button-fill {
+    animation: none;
+    transition: none;
+  }
+}
 .no-results {
   padding: 72px 24px;
   text-align: center;

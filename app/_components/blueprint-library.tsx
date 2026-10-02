@@ -237,17 +237,20 @@ export function BlueprintLibrary({
                   aria-pressed={saved.includes(blueprint.slug)}
                 >
                   <svg
+                    className="save-button-symbol"
                     viewBox="0 0 24 24"
                     width="17"
                     height="17"
-                    fill={
-                      saved.includes(blueprint.slug) ? 'currentColor' : 'none'
-                    }
-                    stroke="currentColor"
-                    strokeWidth="1.6"
                     aria-hidden="true"
                   >
-                    <path d="M6 4h12v17l-6-4-6 4Z" />
+                    <path className="save-button-fill" d="M6 4h12v17l-6-4-6 4Z" />
+                    <path
+                      d="M6 4h12v17l-6-4-6 4Z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </button>
               </MasonryCard>
