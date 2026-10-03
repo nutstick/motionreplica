@@ -1872,5 +1872,2808 @@
         "textContent": "×"
       }
     ]
+  },
+  "table-column-collapse": {
+    "sourceHash": "543f0819981a7c53e3444d140cc184b013a5ab517006778977bc884a7e786f42",
+    "tracks": [
+      {
+        "id": 0,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1)",
+        "element": "column table",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "min(740px, 100%)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "min(440px, 100%)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 1,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column heading fields",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 2,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Cache recently viewed pages"
+      },
+      {
+        "id": 3,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(169px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1184"
+      },
+      {
+        "id": 4,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Performance"
+      },
+      {
+        "id": 5,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Performance"
+      },
+      {
+        "id": 6,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(169px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "2 pts"
+      },
+      {
+        "id": 7,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 12"
+      },
+      {
+        "id": 8,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 9,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 10,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "JL"
+      },
+      {
+        "id": 11,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "JL"
+      },
+      {
+        "id": 12,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Refine the location prompt"
+      },
+      {
+        "id": 13,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(153px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1179"
+      },
+      {
+        "id": 14,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Design"
+      },
+      {
+        "id": 15,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Design"
+      },
+      {
+        "id": 16,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(153px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "1 pt"
+      },
+      {
+        "id": 17,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 14"
+      },
+      {
+        "id": 18,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 19,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 20,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "AR"
+      },
+      {
+        "id": 21,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "AR"
+      },
+      {
+        "id": 22,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Improve keyboard navigation"
+      },
+      {
+        "id": 23,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(167px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1172"
+      },
+      {
+        "id": 24,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Design"
+      },
+      {
+        "id": 25,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Design"
+      },
+      {
+        "id": 26,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(167px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "3 pts"
+      },
+      {
+        "id": 27,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 16"
+      },
+      {
+        "id": 28,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 29,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 30,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "MC"
+      },
+      {
+        "id": 31,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "MC"
+      },
+      {
+        "id": 32,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > button:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column heading fields",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 33,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Sync changes across devices"
+      },
+      {
+        "id": 34,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(170px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1168"
+      },
+      {
+        "id": 35,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Bug"
+      },
+      {
+        "id": 36,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Bug"
+      },
+      {
+        "id": 37,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(170px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "3 pts"
+      },
+      {
+        "id": 38,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 18"
+      },
+      {
+        "id": 39,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 40,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 41,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "MC"
+      },
+      {
+        "id": 42,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "MC"
+      },
+      {
+        "id": 43,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Invite teammates with a link"
+      },
+      {
+        "id": 44,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(161px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1161"
+      },
+      {
+        "id": 45,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Feature"
+      },
+      {
+        "id": 46,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Feature"
+      },
+      {
+        "id": 47,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(161px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "2 pts"
+      },
+      {
+        "id": 48,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 20"
+      },
+      {
+        "id": 49,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 50,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 51,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "AR"
+      },
+      {
+        "id": 52,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "AR"
+      },
+      {
+        "id": 53,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Download pages over Wi-Fi"
+      },
+      {
+        "id": 54,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(158px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1157"
+      },
+      {
+        "id": 55,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Feature"
+      },
+      {
+        "id": 56,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Feature"
+      },
+      {
+        "id": 57,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(158px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "2 pts"
+      },
+      {
+        "id": 58,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 22"
+      },
+      {
+        "id": 59,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 60,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 61,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "JL"
+      },
+      {
+        "id": 62,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "JL"
+      },
+      {
+        "id": 63,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > button:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column heading fields",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 64,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Check contrast in dark mode"
+      },
+      {
+        "id": 65,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(166px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1150"
+      },
+      {
+        "id": 66,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Design"
+      },
+      {
+        "id": 67,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Design"
+      },
+      {
+        "id": 68,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(166px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "1 pt"
+      },
+      {
+        "id": 69,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 24"
+      },
+      {
+        "id": 70,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 71,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 72,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "JL"
+      },
+      {
+        "id": 73,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "JL"
+      },
+      {
+        "id": 74,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Restore a saved workspace"
+      },
+      {
+        "id": 75,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(157px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1146"
+      },
+      {
+        "id": 76,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Sync"
+      },
+      {
+        "id": 77,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Sync"
+      },
+      {
+        "id": 78,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(157px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "2 pts"
+      },
+      {
+        "id": 79,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 28"
+      },
+      {
+        "id": 80,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 81,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 82,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "AR"
+      },
+      {
+        "id": 83,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "AR"
+      },
+      {
+        "id": 84,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(1)",
+        "element": "column cell",
+        "properties": [
+          "maxWidth"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 432px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "maxWidth": "calc(100% - 210px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Clean up archived projects"
+      },
+      {
+        "id": 85,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(2)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 410px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(20px + min(154px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "#1141"
+      },
+      {
+        "id": 86,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Maintenance"
+      },
+      {
+        "id": 87,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(3)",
+        "element": "column cell",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(-24px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Maintenance"
+      },
+      {
+        "id": 88,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(4)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 226px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(80px + min(154px, 100% - 210px))"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "1 pt"
+      },
+      {
+        "id": 89,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(5)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 150px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 86px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "Oct 30"
+      },
+      {
+        "id": 90,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "left"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 62px)"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "left": "calc(100% - 32px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 91,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6)",
+        "element": "column cell",
+        "properties": [
+          "width"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "44px"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "width": "24px"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false
+      },
+      {
+        "id": 92,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "opacity"
+        ],
+        "duration": 180,
+        "delay": 0,
+        "offset": 0,
+        "easing": "ease-out",
+        "effectEasing": "ease-out",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "1"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "opacity": "0"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "MC"
+      },
+      {
+        "id": 93,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(6) > span:nth-of-type(1)",
+        "element": "column avatar",
+        "properties": [
+          "transform"
+        ],
+        "duration": 400,
+        "delay": 0,
+        "offset": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "frames": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "translateX(36px)"
+          }
+        ],
+        "pseudoElement": null,
+        "loop": false,
+        "textContent": "MC"
+      }
+    ]
   }
 }

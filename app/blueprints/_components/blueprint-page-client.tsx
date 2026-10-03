@@ -163,7 +163,7 @@ export function BlueprintPageClient({
                 <h1 tabIndex={-1}>{blueprint.title}</h1>
                 <p>{blueprint.description}</p>
                 {blueprint.reference && <p className="blueprint-reference">
-                  Inspired by <a href={blueprint.reference.url} target="_blank" rel="noreferrer">{blueprint.reference.author} on X ↗</a>
+                  Inspired by <a href={blueprint.reference.url} target="_blank" rel="noreferrer">{blueprint.reference.author} on X ↗</a>{blueprint.relatedReferences?.map(reference => <span key={reference.url}> · <a href={reference.url} target="_blank" rel="noreferrer">{reference.author} on X ↗</a></span>)}
                 </p>}
               </div>
             </div>

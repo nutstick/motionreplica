@@ -6,6 +6,7 @@ import { pickupCode, swipeCode } from './implementations/drag';
 import { sheetCode } from './implementations/layout';
 import { tabsCode } from './implementations/navigation';
 import { themeCode } from './implementations/theme';
+import { tableCode } from './implementations/table';
 import { galleryCode } from './implementations/gallery';
 import {
   magneticCode,
@@ -30,6 +31,7 @@ export type CodeTarget = (typeof codeTargets)[number];
 
 export type BlueprintSeed = {
   reference?: { author: string; url: string };
+  relatedReferences?: { author: string; url: string }[];
   title: string;
   category: string;
   tags: string;
@@ -73,6 +75,21 @@ export type MotionBlueprint = BlueprintSeed & {
 };
 
 const featuredBlueprints: BlueprintSeed[] = [
+  {
+    title: 'Table column collapse',
+    category: 'Layout',
+    tags: 'layout table columns responsive resize collapse grouped data',
+    timing: '400ms',
+    preview: 'table',
+    from: 'aligned columns',
+    to: 'inline values',
+    trigger: 'Narrow the table using its right edge or the Narrow table button. Toggle a status heading to collapse its group.',
+    frames: 'Wide: metadata occupies aligned columns. Below 680px: the category column and additional avatars fade away. Below 540px: pull requests and points slide directly beside each row title. Dates and the primary assignee remain pinned right, with every row staying 40px tall. Widening reverses the movement. Group headings independently collapse their rows over 300ms.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description: 'A grouped table compresses without adding lines: secondary columns fade away while pull requests and points tuck beside each title. Widen it and the same values return to aligned columns.',
+    reference: { author: 'Alvish Baldha', url: 'https://x.com/alvishbaldha/status/2105538797970809133' },
+    relatedReferences: [{ author: 'Harsh Singh', url: 'https://x.com/haaarshsingh/status/2105719659282461137' }],
+  },
   {
     title: 'Gallery focus zoom',
     category: 'Layout',
@@ -192,6 +209,25 @@ function propertiesFor(preview: string) {
 }
 
 function buildBreakdown(seed: BlueprintSeed): MotionBreakdown {
+  if (seed.preview === 'table') return {
+    intent: seed.description,
+    phases: [seed.frames],
+    movingElements: ['Table boundary', 'Persistent metadata cells', 'Category labels', 'Additional avatars', 'Status group bodies', 'Disclosure chevrons'],
+    animatedProperties: ['width', 'left', 'max-width', 'opacity', 'grid-template-rows', 'transform'],
+    durationRationale: '400ms connects each metadata cell to its new location; group disclosures use 300ms. Dragged width follows the pointer immediately.',
+    easingRationale: 'A shared ease-out keeps column movements coordinated without bounce or overshoot.',
+    implementationNotes: [
+      'Use the table container width, not the viewport, to select wide, medium, and compact arrangements at 680px and 540px.',
+      'Keep one copy of each value mounted and preserve 40px row heights. Measure each title so compact pull requests sit 10px after that title, rather than in a fixed column.',
+      'Animate horizontal position and text clipping without vertical travel or text scaling. Category labels and secondary avatars fade out over 180ms. Dates and primary avatars remain at the right edge.',
+      'Convert pointer movement into local CSS pixels when the preview is scaled; capture the pointer and clean up on cancellation.',
+      'The React examples use the same CSS transitions as HTML. The native adaptation uses Reanimated layout transitions and a width toggle instead of a desktop resize handle.',
+      'Group controls are independent from responsive column state. Disconnect ResizeObserver when unmounting.',
+    ],
+    avoid: ['Do not move metadata onto a second line or increase row height.', 'Do not align compact pull requests to a fixed left edge; each follows its own title.', 'Do not animate the pointer-driven width with a trailing delay.'],
+    reducedMotion: 'Apply all final widths, cell positions, and group states immediately. Native layout transitions follow the system reduced-motion setting.',
+    accessibility: ['Use real buttons with aria-expanded and aria-controls for status groups.', 'Expose the resize handle as a labeled separator with current, minimum, and maximum widths. Arrow keys adjust by 20px; Home and End select the bounds.', 'Keep primary values visible and in logical reading order. Hide faded category labels from assistive technology; retain the full assignee label even when only one avatar is shown.'],
+  };
   if (seed.preview === 'gallery') return {
     intent: seed.description,
     phases: [
@@ -433,6 +469,7 @@ export function PlusClose() {
 const patternImplementations: Partial<
   Record<string, (seed: BlueprintSeed) => Record<CodeTarget, string>>
 > = {
+  'Table column collapse': tableCode,
   'Gallery focus zoom': galleryCode,
   'Music player hero expansion': playerCode,
   'Inline validation shake': validationCode,

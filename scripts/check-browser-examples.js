@@ -61,6 +61,59 @@
         const text = () => root.textContent;
         assert(root.childElementCount > 0, 'Empty component');
         switch (slug) {
+          case 'table-column-collapse': {
+            if (frame) frame.width = '840';
+            else { root.style.maxWidth = '840px'; root.style.width = '840px'; }
+            await wait(460);
+            const table = root.querySelector('.column-table');
+            const cells = [...root.querySelectorAll('.column-cell')];
+            const handle = root.querySelector('.column-resize');
+            const heading = root.querySelector('.column-group-toggle');
+            const body = root.querySelector('.column-group-body');
+            const rect = el => el.getBoundingClientRect();
+            const checkRows = () => {
+              for (const row of root.querySelectorAll('.column-row')) {
+                assert(Math.abs(row.offsetHeight - 40) < 1, 'Resize changed row height');
+                const fields = [...row.querySelectorAll('.column-cell')].filter(el => Number(win.getComputedStyle(el).opacity) > 0.01);
+                for (const field of fields) {
+                  assert(rect(field).left >= rect(row).left - 1 && rect(field).right <= rect(row).right + 1, 'Cell escaped the row');
+                  for (const other of fields) {
+                    if (other === field) continue;
+                    const a = rect(field), b = rect(other);
+                    assert(!(a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1), 'Cells overlap');
+                  }
+                }
+              }
+            };
+            await click(button()); await wait(460);
+            assert(table.dataset.layout === 'compact', 'Narrow action did not fold columns');
+            assert(Math.abs(table.offsetWidth - 440) < 2, 'Unexpected compact width');
+            assert([...root.querySelectorAll('.column-cell')].every((cell, i) => cell === cells[i]), 'Cells remounted');
+            checkRows();
+            for (const firstRow of root.querySelectorAll('.column-row')) {
+            const title = firstRow.querySelector('.column-title'), pr = firstRow.querySelector('.column-pr');
+            assert(Math.abs(rect(pr).left - rect(title).right - 10) < 2, 'PR did not tuck directly beside its own title');
+            assert(Math.abs(rect(pr).top - rect(title).top) < 2, 'PR moved to a second line');
+            }
+            assert(root.querySelector('.column-label').getAttribute('aria-hidden') === 'true', 'Hidden column exposed to assistive technology');
+            await key(handle, 'End'); await wait(460);
+            assert(table.dataset.layout === 'wide', 'End did not restore columns');
+            checkRows();
+            for (let i = 0; i < 6; i++) await key(handle, 'ArrowLeft');
+            await wait(460);
+            assert(table.dataset.layout === 'medium', 'Intermediate layout missing');
+            checkRows();
+            await click(heading); await wait(360);
+            assert(heading.getAttribute('aria-expanded') === 'false' && body.getAttribute('aria-hidden') === 'true', 'Collapsed group accessibility state is wrong');
+            assert(rect(body).height < 1, 'Collapsed group still occupies space');
+            await click(heading); await wait(360);
+            assert(rect(body).height > 100, 'Group did not restore');
+            await key(handle, 'Home'); await wait(460); checkRows();
+            await key(handle, 'End'); await key(handle, 'Home'); await key(handle, 'End'); await wait(460);
+            assert(table.dataset.layout === 'wide', 'Rapid reversal left stale state');
+            checkRows();
+            break;
+          }
           case 'gallery-focus-zoom': {
             const tiles = [...root.querySelectorAll('.focus-card')];
             const viewport = root.querySelector('.focus-viewport');
