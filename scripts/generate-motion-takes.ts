@@ -83,6 +83,8 @@ async function record({
           bubbles: true,
         }),
       );
+    } else if (slug === "sidebar-active-state") {
+      query(".sidebar-row:nth-of-type(2)").focus();
     } else if (slug === "hover-underline-travel") {
       query(".travel-link").focus();
     } else if (slug === "input-focus-ring") {
@@ -187,6 +189,14 @@ async function record({
                 /color|^(fill|stroke)$/i.test(key)
               ) {
                 const keyColor = colorKey(value);
+                if (slug === "sidebar-active-state") {
+                  const style = win.getComputedStyle(target);
+                  const token = ["--section-color", "--sidebar-muted", "--sidebar-accent"].find(name => {
+                    const color = style.getPropertyValue(name).trim();
+                    return color && colorKey(color) === keyColor;
+                  });
+                  if (token) return [key, `var(${token})`];
+                }
                 const token = colors.find(([color]) => color === keyColor);
                 if (token) value = token[1];
               }

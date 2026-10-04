@@ -5,6 +5,7 @@ import { validationCode } from './implementations/validation';
 import { pickupCode, swipeCode } from './implementations/drag';
 import { sheetCode } from './implementations/layout';
 import { tabsCode } from './implementations/navigation';
+import { sidebarCode } from './implementations/sidebar';
 import { themeCode } from './implementations/theme';
 import { tableCode } from './implementations/table';
 import { galleryCode } from './implementations/gallery';
@@ -75,6 +76,16 @@ export type MotionBlueprint = BlueprintSeed & {
 };
 
 const featuredBlueprints: BlueprintSeed[] = [
+  {
+    title: 'Sidebar active state', category: 'Navigation',
+    tags: 'navigation sidebar active hover focus indicator scroll',
+    timing: '500ms', preview: 'sidebar', from: 'quiet label', to: 'colored active dot',
+    trigger: 'Hover or focus a row to preview it. Click, tap, Enter, or Space selects it. Arrow keys move focus.',
+    frames: 'Rest: the selected row shows its section color and a small dot. 0–70ms: the dot pulls 6px into the left gutter as the old label retreats. 70–220ms: the dot travels vertically and changes section color. 220–274ms: it holds in the gutter. 274–380ms: it returns right. The new label starts its 12px indent at 260ms; its accent color sweeps left to right from 340ms and fully covers the label by 500ms. Leaving restores the selected row.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description: 'A dot pulls left, travels between sidebar rows, then returns right. The new label follows with a delayed indent and a color sweep from left to right. Hover and focus preview another row; selection persists when the pointer leaves.',
+    reference: { author: 'Gustavo (@heyimgustavo)', url: 'https://x.com/heyimgustavo/status/2098497808512745559' },
+  },
   {
     title: 'Table column collapse',
     category: 'Layout',
@@ -209,6 +220,17 @@ function propertiesFor(preview: string) {
 }
 
 function buildBreakdown(seed: BlueprintSeed): MotionBreakdown {
+  if (seed.preview === 'sidebar') return {
+    intent: seed.description, phases: [seed.frames],
+    movingElements: ['Incoming and outgoing labels', 'Shared traveling dot'],
+    animatedProperties: ['transform', 'clip-path', 'background-color'],
+    durationRationale: 'The dot follows a 380ms path; staggered label movement and a horizontal color reveal finish at 500ms.',
+    easingRationale: 'Labels depart promptly and settle without overshoot.',
+    implementationNotes: ['Keep row geometry stable; translate the label rather than changing padding.', 'Mount one dot in the scrolling content. Measure the target row center with offsetTop and offsetHeight so scaled previews and scroll do not change its local coordinates.', 'Read the dot’s current rendered position before canceling its previous Web Animation. Animate through a left gutter, the target row center, a brief hold, then the resting x position.', 'Retreat the outgoing label immediately. Delay the incoming indent by 260ms and its color reveal by 340ms. Clip a decorative accent-colored copy of the label from left to right over its neutral text; hide the copy from assistive technology.', 'Each section owns its accent color. The shared dot changes color when crossing sections; each section has light and dark accents.', 'Track selection, hover, and focus independently; restore selection after preview ends.', 'The web examples use Web Animations for the dot path and CSS transforms and clip-path transitions for staggered labels. Native uses Reanimated sequences, delays, and a clipped accent-text layer for touch selection.', 'Use the host data-theme attribute or system color scheme for standalone examples. Theme changes retint the dot without replaying its travel.', 'The demo selects a topic locally. Connect selection to your application navigation and expose aria-current on real links.'],
+    avoid: ['Do not slide a large filled pill behind the labels.', 'Do not leave multiple rows visually active after rapid pointer changes.'],
+    reducedMotion: 'Apply label position, color, and dot visibility instantly.',
+    accessibility: ['Use labeled buttons with aria-pressed for demo selection; Enter and Space activate them.', 'Keep visible focus outlines and support Up, Down, Home, and End.', 'Use 44px touch targets and scroll focused rows into view.'],
+  };
   if (seed.preview === 'table') return {
     intent: seed.description,
     phases: [seed.frames],
@@ -469,6 +491,7 @@ export function PlusClose() {
 const patternImplementations: Partial<
   Record<string, (seed: BlueprintSeed) => Record<CodeTarget, string>>
 > = {
+  'Sidebar active state': sidebarCode,
   'Table column collapse': tableCode,
   'Gallery focus zoom': galleryCode,
   'Music player hero expansion': playerCode,

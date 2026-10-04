@@ -1,7 +1,7 @@
 import { galleryImages } from './gallery-images';
 
 export function previewRatio(preview: string) {
-  if (['sheet', 'menu', 'stack', 'drag'].includes(preview)) return '4 / 5';
+  if (['sheet', 'menu', 'stack', 'drag', 'sidebar'].includes(preview)) return '4 / 5';
   if (['gallery', 'marquee', 'timeline', 'toast'].includes(preview)) return '4 / 3';
   return '1 / 1';
 }

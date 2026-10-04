@@ -61,6 +61,117 @@
         const text = () => root.textContent;
         assert(root.childElementCount > 0, 'Empty component');
         switch (slug) {
+          case 'sidebar-active-state': {
+            const rows = [...root.querySelectorAll('.sidebar-row')];
+            assert(rows.length === 6 && root.querySelectorAll('.sidebar-group').length === 2, 'Expected a compact playground menu');
+            assert(![...root.querySelectorAll('.sidebar-heading')].some(heading => heading.textContent.includes('Layout')), 'Layout section remains');
+            const active = () => rows.filter(row => row.dataset.active === 'true');
+            const surface = root.querySelector('.active-sidebar');
+            assert(parseFloat(win.getComputedStyle(surface).borderLeftWidth) === 0, 'Decorative left border remains');
+            assert(surface.getBoundingClientRect().bottom - rows.at(-1).getBoundingClientRect().bottom <= 14, 'Sidebar leaves excess space below its menu');
+            const dot = root.querySelector('.sidebar-dot');
+            assert(root.querySelectorAll('.sidebar-dot').length === 1, 'Expected one shared dot');
+            const center = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+            const settledAt = row => assert(Math.abs(center(dot) - center(row)) < 2, 'Dot did not settle at row center');
+            await wait(100);
+            const original = center(dot), destination = center(rows.at(-1));
+            await click(rows.at(-1));
+            assert(rows.at(-1).getAttribute('aria-pressed') === 'true', 'Selection did not persist');
+            if (!win.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+              const animation = dot.getAnimations().find(a => a.effect.target === dot);
+              assert(animation, 'Missing dot path animation');
+              animation.pause();
+              const matrix = () => new win.DOMMatrixReadOnly(win.getComputedStyle(dot).transform);
+              animation.currentTime = 50;
+              const left = matrix();
+              assert(left.m41 < -3, 'Dot did not pull left first');
+              assert(Math.abs(center(dot) - original) < 2, 'Dot moved vertically before pulling left');
+              animation.currentTime = 160;
+              const middle = matrix(), moving = center(dot);
+              assert(middle.m41 < -5, 'Vertical travel left the gutter');
+              assert(moving > Math.min(original,destination) + 1 && moving < Math.max(original,destination) - 1, 'Dot did not travel through the gap');
+              animation.currentTime = 250;
+              assert(matrix().m41 < -5, 'Dot did not hold left before returning');
+              animation.currentTime = 350;
+              assert(matrix().m41 > middle.m41 + 1, 'Dot did not return right');
+              settledAt(rows.at(-1));
+              const incoming = rows.at(-1).querySelector('.sidebar-row-content');
+              const tint = incoming.querySelector('.sidebar-label-color');
+              assert(parseFloat(win.getComputedStyle(incoming).transitionDelay) === .26 && parseFloat(win.getComputedStyle(tint).transitionDelay) === .34, 'Incoming indent and color reveal did not stagger');
+              assert(tint.getAttribute('aria-hidden') === 'true', 'Decorative color copy is exposed to assistive technology');
+              const wipe = tint.getAnimations().find(a => a.effect.target === tint);
+              assert(wipe, 'Missing left-to-right color reveal');
+              wipe.pause(); wipe.currentTime = 380;
+              const clip = win.getComputedStyle(tint).clipPath.match(/inset\(([^)]+)\)/)[1].split(/\s+/).map(parseFloat);
+              assert(clip[1] > 0 && clip[1] < 100 && clip[3] === 0, 'Accent color did not reveal from the left edge');
+              wipe.finish();
+              animation.finish();
+            }
+            await wait(520); settledAt(rows.at(-1));
+            assert(win.getComputedStyle(dot).backgroundColor === win.getComputedStyle(rows.at(-1).querySelector('.sidebar-label-color')).color, 'Dot did not adopt destination section color');
+            rows[1].dispatchEvent(new win.PointerEvent(frame ? 'pointerenter' : 'pointerover', { pointerType: 'mouse', bubbles: true }));
+            await wait(520);
+            assert(active().length === 1 && active()[0] === rows[1], 'Hover did not move active state');
+            settledAt(rows[1]);
+            assert(root.querySelector('.sidebar-dot') === dot, 'Hover replaced the dot');
+            rows[1].dispatchEvent(new win.PointerEvent(frame ? 'pointerleave' : 'pointerout', { pointerType: 'mouse', bubbles: true }));
+            await wait(520);
+            assert(active()[0] === rows.at(-1), 'Leaving did not restore selection');
+            settledAt(rows.at(-1));
+            rows[2].focus(); await wait();
+            await key(rows[2], 'ArrowDown');
+            assert(doc.activeElement === rows[3], 'ArrowDown did not move focus');
+            assert(active()[0] === rows[3], 'Focus did not preview row');
+            await key(rows[3], 'End');
+            assert(doc.activeElement === rows.at(-1), 'End did not reach final row');
+            await key(rows.at(-1), 'Home');
+            assert(doc.activeElement === rows[0], 'Home did not reach first row');
+            rows[0].blur();
+            rows.forEach(row => row.dispatchEvent(new win.PointerEvent(frame ? 'pointerleave' : 'pointerout', { pointerType: 'mouse', bubbles: true })));
+            await wait(520);
+            assert(active().length === 1 && active()[0] === rows.at(-1), 'Blur did not restore selection');
+            settledAt(rows.at(-1));
+            for (const index of [1,4,2]) {
+              rows[index].dispatchEvent(new win.PointerEvent(frame ? 'pointerenter' : 'pointerover', { pointerType: 'mouse', bubbles: true }));
+              await wait(15);
+            }
+            await wait(520); settledAt(rows[2]);
+            assert(root.querySelectorAll('.sidebar-dot').length === 1 && root.querySelector('.sidebar-dot') === dot, 'Rapid changes remounted the dot');
+            const reducedRules = [...doc.styleSheets].flatMap(sheet => [...sheet.cssRules]).filter(rule => rule.media?.mediaText.includes('prefers-reduced-motion'));
+            const media = reducedRules.map(rule => rule.media.mediaText);
+            const originalMatchMedia = win.matchMedia.bind(win);
+            win.matchMedia = query => { const result = originalMatchMedia(query); if(query.includes('prefers-reduced-motion'))Object.defineProperty(result, 'matches', { value:true }); return result; };
+            reducedRules.forEach(rule => { rule.media.mediaText = 'all'; });
+            rows.forEach(row => row.dispatchEvent(new win.PointerEvent(frame ? 'pointerleave' : 'pointerout', { pointerType: 'mouse', bubbles: true })));
+            rows[2].focus(); await wait(30);
+            settledAt(rows[2]);
+            assert(dot.getAnimations().length === 0, 'Reduced motion still animates the shared dot');
+            assert(win.getComputedStyle(rows[2].querySelector('.sidebar-row-content')).transitionDuration === '0s', 'Reduced motion still staggers the label');
+            assert(win.getComputedStyle(rows[2].querySelector('.sidebar-label-color')).transitionDuration === '0s', 'Reduced motion still sweeps the color');
+            win.matchMedia = originalMatchMedia;
+            reducedRules.forEach((rule, i) => { rule.media.mediaText = media[i]; });
+            assert(!root.querySelector('.sidebar-badge') && !/\bNew\b/.test(root.textContent), 'New badge remains');
+            const themeBefore = doc.documentElement.getAttribute('data-theme');
+            const paletteBefore = doc.documentElement.getAttribute('style');
+            // Supply the same stage tokens the live preview receives from its host.
+            for (const theme of ['dark','light']) {
+              doc.documentElement.dataset.theme = theme;
+              const colors = theme === 'dark' ? {bg:'#191c20',ink:'#edf0f4',muted:'#adb5c0',grid:'#343a44'} : {bg:'#fafaf8',ink:'#30332f',muted:'#686b65',grid:'#e5e5dc'};
+              Object.entries(colors).forEach(([key,value]) => doc.documentElement.style.setProperty('--stage-'+key,value));
+              await wait(520);
+              const sidebar = root.querySelector('.active-sidebar');
+              assert(win.getComputedStyle(sidebar).backgroundColor === (theme === 'dark' ? 'rgb(25, 28, 32)' : 'rgb(250, 250, 248)'), 'Sidebar surface did not follow theme');
+              assert(win.getComputedStyle(rows[3]).color === (theme === 'dark' ? 'rgb(173, 181, 192)' : 'rgb(104, 107, 101)'), 'Inactive label did not follow theme');
+              assert(win.getComputedStyle(dot).backgroundColor === (theme === 'dark' ? 'rgb(165, 184, 255)' : 'rgb(73, 100, 178)'), 'Dot did not retint on theme change');
+              assert(dot.getAnimations().length === 0, 'Theme change replayed the dot path');
+              settledAt(rows[2]);
+            }
+            if(themeBefore === null) delete doc.documentElement.dataset.theme;
+            else doc.documentElement.setAttribute('data-theme',themeBefore);
+            if(paletteBefore === null) doc.documentElement.removeAttribute('style');
+            else doc.documentElement.setAttribute('style',paletteBefore);
+            break;
+          }
           case 'table-column-collapse': {
             if (frame) frame.width = '840';
             else { root.style.maxWidth = '840px'; root.style.width = '840px'; }

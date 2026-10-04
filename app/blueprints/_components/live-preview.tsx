@@ -8,6 +8,7 @@ import { specimenFitScale } from '../../../lib/preview-document';
 
 
 const hints: Record<string, string> = {
+  sidebar: 'Hover or focus a topic to preview its active state. Click to select; Up, Down, Home, and End move keyboard focus.',
   table: 'Drag the right edge or use Narrow table to tuck values beside each title. Arrow keys resize the focused handle; status headings collapse their groups.',
   gallery: 'Hover a photo to explore. Click, tap, or press Enter to grow the photo across the gallery area; close the photo or press Escape to restore.',
   player: 'Expand the player to follow the artwork into its larger view. Collapse it or press Escape to return.',
