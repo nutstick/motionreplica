@@ -6,9 +6,9 @@ import { formatBlueprintCode } from '../../../lib/format-blueprint-code';
 export function blueprintMetadata(slug: string): Metadata {
   const blueprint = blueprintBySlug.get(slug);
   return blueprint ? {
-    title: `${blueprint.title} | Motion Blueprint`,
+    title: `${blueprint.title} | MotionReplica`,
     description: `${blueprint.description} Explore the motion breakdown and implementation for your stack.`,
-  } : { title: 'Blueprint not found | Motion Blueprint' };
+  } : { title: 'Blueprint not found | MotionReplica' };
 }
 
 export async function blueprintPageData(slug: string) {

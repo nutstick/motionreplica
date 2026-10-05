@@ -5,9 +5,9 @@ import { GalleryNavigation } from './_components/gallery-navigation';
 import { PreviewCanvasProvider } from './_components/preview-canvas';
 
 export const metadata: Metadata = {
-  title: 'Motion Blueprint | Reusable interface motion',
+  title: 'MotionReplica | Cool motion, replicated',
   description:
-    'Interactive motion blueprints with implementation code, motion-design reasoning, agent prompts, and MCP access.',
+    'Cool motion from the internet, replicated so you don’t have to. Explore interactive demos, motion breakdowns, and implementation code.',
 };
 
 export const viewport: Viewport = {

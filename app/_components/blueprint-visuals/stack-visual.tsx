@@ -8,7 +8,7 @@ export function StackVisual(props: BlueprintVisualProps) {
       <span />
       <span>
         <b>Make room</b>
-        <small>Motion blueprint</small>
+        <small>MotionReplica</small>
       </span>
     </VisualFrame>
   );

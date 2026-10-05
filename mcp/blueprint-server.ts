@@ -17,7 +17,7 @@ const asToolResult = (value: Record<string, unknown>) => ({
 
 export function createMotionBlueprintServer() {
   const server = new McpServer(
-    { name: 'motion-blueprint', version: '0.1.0' },
+    { name: 'motionreplica', version: '0.1.0' },
     {
       instructions:
         'Search before retrieving. Use get_motion_blueprint for motion reasoning and get_motion_code only for the implementation target needed. The returned prompt and breakdown replace video analysis for covered interactions.',

@@ -10,7 +10,7 @@ Frontend developers who care about motion and want fast, credible references whi
 
 ## Product Purpose
 
-Motion Blueprint is a visual discovery library and machine-readable motion knowledge base. Every blueprint combines an interactive demo, motion-design reasoning, agent-ready prompt, source-size estimate, and implementation paths for HTML/CSS, SCSS, shadcn, React Motion, and React Native Reanimated.
+MotionReplica replicates cool motion from the internet so you don’t have to. It is a visual discovery library and machine-readable motion knowledge base. Every blueprint combines an interactive demo, motion-design reasoning, agent-ready prompt, source-size estimate, and implementation paths for HTML/CSS, SCSS, shadcn, React Motion, and React Native Reanimated.
 
 The website renders a shared source catalogue. MCP reads a SQLite copy seeded from that catalogue, and parity checks keep the two consistent. All 35 studies provide pattern-specific examples. Prompts and specifications explain how to adapt them to application state.
 

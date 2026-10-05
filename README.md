@@ -1,4 +1,6 @@
-# Motion Blueprint
+# MotionReplica
+
+Cool motion from the internet, replicated so you don’t have to.
 
 A catalogue of 22 interface-motion studies with timeline previews, motion specifications, recreation prompts, and code examples. Browse, search, filter, or save references locally in your browser. New studies include a gallery focus zoom inspired by Harsh Singh, a music player that expands around persistent album artwork, inspired by zero (@twoclipping). The same catalogue is available to coding agents over MCP.
 
@@ -59,7 +61,7 @@ For clients that accept JSON MCP configuration (the website fills in the URL aut
 ```json
 {
   "mcpServers": {
-    "motion-blueprint": {
+    "motionreplica": {
       "url": "https://YOUR_DEPLOYED_DOMAIN/mcp"
     }
   }
@@ -69,7 +71,7 @@ For clients that accept JSON MCP configuration (the website fills in the URL aut
 For Codex, use TOML in `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.motion-blueprint]
+[mcp_servers.motionreplica]
 url = "https://YOUR_DEPLOYED_DOMAIN/mcp"
 ```
 
@@ -93,7 +95,7 @@ Add this to your MCP client configuration, replacing `cwd` with this project's a
 ```json
 {
   "mcpServers": {
-    "motion-blueprint": {
+    "motionreplica": {
       "command": "bun",
       "args": ["run", "mcp"],
       "cwd": "/absolute/path/to/Animation Library"

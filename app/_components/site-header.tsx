@@ -4,9 +4,9 @@ import { ThemeToggle } from './theme-toggle';
 export function SiteHeader() {
   return (
     <header className="site-header">
-      <Link className="wordmark" href="/" aria-label="Motion Blueprint home">
+      <Link className="wordmark" href="/" aria-label="MotionReplica home">
         <span className="mark" aria-hidden="true" />
-        Motion Blueprint
+        MotionReplica
       </Link>
       <nav className="site-nav" aria-label="Primary">
         <Link href="/#library">Library</Link>

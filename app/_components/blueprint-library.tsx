@@ -33,7 +33,7 @@ export function BlueprintLibrary({
   const [storageMessage, setStorageMessage] = useState('');
   const [mcpUrl, setMcpUrl] = useState('');
   const mcpConfig = mcpUrl
-    ? JSON.stringify({ mcpServers: { 'motion-blueprint': { url: mcpUrl } } }, null, 2)
+    ? JSON.stringify({ mcpServers: { motionreplica: { url: mcpUrl } } }, null, 2)
     : '';
 
   useEffect(() => {
@@ -108,11 +108,11 @@ export function BlueprintLibrary({
         <section className="intro" aria-labelledby="intro-title">
           <div>
             <h1 id="intro-title">
-              A reference for things
+              Cool motion from the internet.
               <br />
-              that move.
+              Replicated so you don’t have to.
             </h1>
-            <p>Interface motion you can inspect, adjust, and build.</p>
+            <p>Inspect the details, tweak the motion, and grab the code.</p>
           </div>
           <p className="intro-note">
             {blueprints.length} blueprints
@@ -307,7 +307,7 @@ export function BlueprintLibrary({
           </div>
         </section>
         <footer className="site-footer">
-          <span>Motion Blueprint</span>
+          <span>MotionReplica</span>
           <span>Study the details. Make it your own.</span>
         </footer>
       </main>

@@ -1,4 +1,4 @@
-# Motion Blueprint design
+# MotionReplica design
 
 A developer browses references beside an editor, then inspects a single interaction. The page stays quiet so differences between specimens are easy to see.
 
