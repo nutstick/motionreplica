@@ -136,6 +136,26 @@ export function BlueprintPageClient({
           Skip to blueprint
         </a>
         <main className="blueprint-page-main" id="blueprint-content">
+          <div className="blueprint-header-row">
+            <SiteHeader />
+            <motion.section className="blueprint-page-intro">
+              <nav className="blueprint-breadcrumb" aria-label="Breadcrumb">
+                <Link href="/#library">Blueprints</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{blueprint.title}</span>
+              </nav>
+              <div className="blueprint-title-row">
+                <div>
+                  <p className="detail-kicker">{blueprint.category} blueprint</p>
+                  <h1 tabIndex={-1}>{blueprint.title}</h1>
+                  <p>{blueprint.description}</p>
+                  {blueprint.reference && <p className="blueprint-reference">
+                    Inspired by <a href={blueprint.reference.url} target="_blank" rel="noreferrer">{blueprint.reference.author} on X ↗</a>{blueprint.relatedReferences?.map(reference => <span key={reference.url}> · <a href={reference.url} target="_blank" rel="noreferrer">{reference.author} on X ↗</a></span>)}
+                  </p>}
+                </div>
+              </div>
+            </motion.section>
+          </div>
           <div className="playground-column">
             <PreviewWorkbench key={blueprint.slug} blueprint={blueprint} />
           </div>
@@ -150,25 +170,6 @@ export function BlueprintPageClient({
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-          <SiteHeader />
-          <motion.section className="blueprint-page-intro">
-            <nav className="blueprint-breadcrumb" aria-label="Breadcrumb">
-              <Link href="/#library">Blueprints</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">{blueprint.title}</span>
-            </nav>
-            <div className="blueprint-title-row">
-              <div>
-                <p className="detail-kicker">{blueprint.category} blueprint</p>
-                <h1 tabIndex={-1}>{blueprint.title}</h1>
-                <p>{blueprint.description}</p>
-                {blueprint.reference && <p className="blueprint-reference">
-                  Inspired by <a href={blueprint.reference.url} target="_blank" rel="noreferrer">{blueprint.reference.author} on X ↗</a>{blueprint.relatedReferences?.map(reference => <span key={reference.url}> · <a href={reference.url} target="_blank" rel="noreferrer">{reference.author} on X ↗</a></span>)}
-                </p>}
-              </div>
-            </div>
-          </motion.section>
-
           <BuildSection blueprint={blueprint} formattedCode={formattedCode} />
 
           <motion.section
