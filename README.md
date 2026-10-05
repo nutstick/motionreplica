@@ -17,7 +17,7 @@ Open [localhost:3000](http://localhost:3000). The website renders the catalogue 
 
 ## Vercel deployment
 
-Connect `nutstick/motion-blueprint` in the existing Vercel project's **Settings → Git** (or import the repository as a new project). Use the repository root (`.`) and `main` as the production branch. `vercel.json` selects Next.js, installs dependencies from the committed Bun lockfile, and runs the production build. Leave the output directory at the framework default.
+Connect `nutstick/motionreplica` in the existing Vercel project's **Settings → Git** (or import the repository as a new project). Use the repository root (`.`) and `main` as the production branch. `vercel.json` selects Next.js, installs dependencies from the committed Bun lockfile, and runs the production build. Leave the output directory at the framework default.
 
 The website needs no required environment variables or database. `.vercel/` remains local and ignored; Git integration is configured in Vercel, not stored in this repository. The read-only remote MCP endpoint is deployed with the website at `/mcp`. It uses the source catalogue directly and requires no SQLite database.
 
