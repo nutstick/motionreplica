@@ -6,6 +6,7 @@ import { pickupCode, swipeCode } from './implementations/drag';
 import { sheetCode } from './implementations/layout';
 import { tabsCode } from './implementations/navigation';
 import { sidebarCode } from './implementations/sidebar';
+import { glassModalCode } from './implementations/glass-modal';
 import { themeCode } from './implementations/theme';
 import { tableCode } from './implementations/table';
 import { galleryCode } from './implementations/gallery';
@@ -76,6 +77,20 @@ export type MotionBlueprint = BlueprintSeed & {
 };
 
 const featuredBlueprints: BlueprintSeed[] = [
+  {
+    title: 'Frosted glass sound modal',
+    category: 'Layout',
+    tags: 'layout modal glassmorphism frosted blur backdrop audio sliders dialog',
+    timing: '360ms',
+    preview: 'glass-modal',
+    from: 'frosted modal',
+    to: 'floating trigger pill',
+    trigger: 'Close the modal or press Escape to collapse it into the frosted Sound settings pill; click the pill to bring it back. Switch tracks or drag the sliders inside.',
+    frames: 'Rest: dark frosted glass modal sits centered over the scene with a 24px backdrop blur, 160% saturation bleed, specular top-edge highlight, and a gently rotating music-box cylinder. Dismiss (0–260ms): modal settles 10px down, scales to 0.96, and fades out while the frosted trigger pill fades up from 8px below (80–320ms). Reopen (0–360ms): modal rises 12px from 0.96 scale into full opacity with ease-out.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description: 'A dark frosted glassmorphism modal with heavy backdrop blur, saturated ambient color bleed, a crisp top-edge specular rim, rotating music-box cylinder, and minimal audio sliders.',
+    reference: { author: 'Daniil Ch. (@daniildesigns)', url: 'https://x.com/daniildesigns/status/2120195320768303141' },
+  },
   {
     title: 'Sidebar active state', category: 'Navigation',
     tags: 'navigation sidebar active hover focus indicator scroll',
@@ -220,6 +235,30 @@ function propertiesFor(preview: string) {
 }
 
 function buildBreakdown(seed: BlueprintSeed): MotionBreakdown {
+  if (seed.preview === 'glass-modal') return {
+    intent: seed.description,
+    phases: [seed.frames],
+    movingElements: ['Frosted glass modal surface', 'Floating trigger pill', 'Track title crossfade'],
+    animatedProperties: ['opacity', 'transform'],
+    durationRationale: '260ms dismisses the modal briskly while overlapping the trigger pill reveal at 80ms; 360ms gives the returning frosted pane a calm, buoyant arrival.',
+    easingRationale: 'A smooth ease-out curve lets the translucent glass settle cleanly without rubbery overshoot.',
+    implementationNotes: [
+      'Layer backdrop-filter: blur(24px) saturate(160%) with a smoky vertical gradient so vibrant background colors bleed softly through without hurting text contrast.',
+      'Combine a 1px rgba(255, 255, 255, 0.24) border with an inset 0 1px 0 rgba(255, 255, 255, 0.32) highlight and subtle top sheen to simulate overhead light catching a beveled glass edge.',
+      'Keep dismiss and reveal animations on transform and opacity so the heavy backdrop-filter layer stays smooth on the compositor.',
+      'Pause the rotating music-box cylinder canvas and skip entrance/exit transitions when prefers-reduced-motion: reduce is active.',
+    ],
+    avoid: [
+      'Do not animate backdrop-filter blur radius frame-by-frame during large dialog transitions if frame drops appear on lower-end GPUs.',
+      'Do not use pure opaque dark fills that block ambient color bleed from the scene behind the glass.',
+    ],
+    reducedMotion: 'Toggle modal and trigger visibility immediately and render the music-box cylinder statically.',
+    accessibility: [
+      'Expose role="dialog" with aria-label on the modal and aria-expanded/aria-controls on the trigger button.',
+      'Support Escape to close the modal and return keyboard focus between the close button and trigger pill.',
+      'Label every range slider and icon button clearly for screen readers and keyboard users.',
+    ],
+  };
   if (seed.preview === 'sidebar') return {
     intent: seed.description, phases: [seed.frames],
     movingElements: ['Incoming and outgoing labels', 'Shared traveling dot'],
@@ -491,6 +530,7 @@ export function PlusClose() {
 const patternImplementations: Partial<
   Record<string, (seed: BlueprintSeed) => Record<CodeTarget, string>>
 > = {
+  'Frosted glass sound modal': glassModalCode,
   'Sidebar active state': sidebarCode,
   'Table column collapse': tableCode,
   'Gallery focus zoom': galleryCode,

@@ -83,6 +83,8 @@ async function record({
           bubbles: true,
         }),
       );
+    } else if (slug === "frosted-glass-sound-modal") {
+      click(".glass-close");
     } else if (slug === "sidebar-active-state") {
       query(".sidebar-row:nth-of-type(2)").focus();
     } else if (slug === "hover-underline-travel") {
