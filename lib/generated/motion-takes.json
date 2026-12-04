@@ -4919,5 +4919,1319 @@
         "textContent": "Sound settings"
       }
     ]
+  },
+  "lift-to-pay": {
+    "sourceHash": "930fa74b1b57f24ed1b2a255349a91fef2ad6cd4c707c510489bdb9370675462",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 160,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Lift chevrons",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(-8px)"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(7)"
+      },
+      {
+        "delay": 0,
+        "duration": 600,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Rising aurora",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0,
+            "opacity": "0.16",
+            "transform": "translateY(76px) scaleY(0.88)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.58,
+            "opacity": "1",
+            "transform": "translateY(0px) scaleY(1.06)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(34px) scaleY(0.94)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2)"
+      },
+      {
+        "delay": 140,
+        "duration": 130,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Lift hint",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 0,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(3px)",
+            "offset": 1,
+            "opacity": "0"
+          }
+        ],
+        "id": 2,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(9)",
+        "textContent": "Lift to pay"
+      },
+      {
+        "delay": 160,
+        "duration": 400,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Release hint",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(3px)",
+            "offset": 0,
+            "opacity": "0"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 0.28,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(0px)",
+            "offset": 0.68,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(4px)",
+            "offset": 1,
+            "opacity": "0"
+          }
+        ],
+        "id": 3,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(10)",
+        "textContent": "Let go to pay"
+      },
+      {
+        "delay": 0,
+        "duration": 2500,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Lift knob → orb → check",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0,
+            "transform": "translateY(0px) scale(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0.14,
+            "transform": "translateY(-72px) scale(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.27,
+            "transform": "translateY(-207px) scale(0.24)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.54,
+            "transform": "translateY(-207px) scale(0.27)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0.8,
+            "transform": "translateY(-207px) scale(0.24)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0.93,
+            "transform": "translateY(-207px) scale(1.06)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translateY(-207px) scale(1)"
+          }
+        ],
+        "id": 4,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(1)"
+      },
+      {
+        "delay": 360,
+        "duration": 240,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Rest amount header",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 0,
+            "opacity": "1",
+            "transform": "translateY(0px) scale(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(6px)",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(-8px) scale(0.97)"
+          }
+        ],
+        "id": 5,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(6)"
+      },
+      {
+        "delay": 360,
+        "duration": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Arrow icon",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "1",
+            "transform": "scale(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "scale(0.45)"
+          }
+        ],
+        "id": 6,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(1) > svg:nth-of-type(1)"
+      },
+      {
+        "delay": 580,
+        "duration": 1600,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Orb halo glow",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "scale(0.35)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.2,
+            "opacity": "1",
+            "transform": "scale(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.54,
+            "opacity": "0.9",
+            "transform": "scale(1.12)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0.84,
+            "opacity": "1",
+            "transform": "scale(1)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "scale(1.42)"
+          }
+        ],
+        "id": 7,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(8)"
+      },
+      {
+        "delay": 820,
+        "duration": 1440,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Sending word",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(6px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(3px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 0.16666666666666666,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(0px)",
+            "offset": 0.8472222222222222,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(6px)",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(-3px)"
+          }
+        ],
+        "id": 8,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "textContent": "Sending"
+      },
+      {
+        "delay": 930,
+        "duration": 1330,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Sending word",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(6px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(3px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 0.1804511278195489,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(0px)",
+            "offset": 0.8345864661654135,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(6px)",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(-3px)"
+          }
+        ],
+        "id": 9,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "textContent": "$1,850"
+      },
+      {
+        "delay": 1040,
+        "duration": 1220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Sending word",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(6px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(3px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 0.19672131147540983,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(0px)",
+            "offset": 0.819672131147541,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(6px)",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(-3px)"
+          }
+        ],
+        "id": 10,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "textContent": "to"
+      },
+      {
+        "delay": 1150,
+        "duration": 1110,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Sending word",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(6px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(3px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 0.21621621621621623,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(0px)",
+            "offset": 0.8018018018018018,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(6px)",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(-3px)"
+          }
+        ],
+        "id": 11,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "textContent": "Jordan"
+      },
+      {
+        "delay": 1260,
+        "duration": 980,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Sending subtitle",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(4px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(3px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 0.24,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(0px)",
+            "offset": 0.78,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(4px)",
+            "offset": 1,
+            "opacity": "0",
+            "transform": "translateY(-2px)"
+          }
+        ],
+        "id": 12,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(2)",
+        "textContent": "Rent · December"
+      },
+      {
+        "delay": 1300,
+        "duration": 960,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Edge glow (top)",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0,
+            "opacity": "0"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.22,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.58,
+            "opacity": "0.52"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0"
+          }
+        ],
+        "id": 13,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3)"
+      },
+      {
+        "delay": 1400,
+        "duration": 1220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Edge glow (sides)",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0,
+            "opacity": "0"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.26,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.66,
+            "opacity": "0.82"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0"
+          }
+        ],
+        "id": 14,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(4)"
+      },
+      {
+        "delay": 1580,
+        "duration": 1320,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Edge glow (bottom)",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0,
+            "opacity": "0"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.26,
+            "opacity": "1"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-in-out",
+            "offset": 0.62,
+            "opacity": "0.88"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "0"
+          }
+        ],
+        "id": 15,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(5)"
+      },
+      {
+        "delay": 2200,
+        "duration": 280,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Checkmark stroke",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0,
+            "opacity": "0",
+            "strokeDashoffset": "26"
+          },
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "offset": 0.15,
+            "opacity": "1",
+            "strokeDashoffset": "23"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "1",
+            "strokeDashoffset": "0"
+          }
+        ],
+        "id": 16,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "strokeDashoffset"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(1) > svg:nth-of-type(2) > path:nth-of-type(1)"
+      },
+      {
+        "delay": 2180,
+        "duration": 340,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Receipt amount",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(6px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(6px) scale(0.96)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translateY(0px) scale(1)"
+          }
+        ],
+        "id": 17,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1)"
+      },
+      {
+        "delay": 2640,
+        "duration": 320,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Recipient receipt",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(5px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(6px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          }
+        ],
+        "id": 18,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(2)"
+      },
+      {
+        "delay": 2820,
+        "duration": 300,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Timestamp",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(4px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(5px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          }
+        ],
+        "id": 19,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(3)",
+        "textContent": "Dec 3, 2026 · 11:14 AM"
+      },
+      {
+        "delay": 3100,
+        "duration": 340,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Done pill",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(10px) scale(0.95)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translateY(0px) scale(1)"
+          }
+        ],
+        "id": 20,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(2)",
+        "textContent": "Done"
+      }
+    ]
+  },
+  "luminous-prompt-sheet": {
+    "sourceHash": "de661b44e10e1126b91dd98bba6139e4272f6ed175973d5a5c55dbd867ec65aa",
+    "tracks": [
+      {
+        "delay": 0,
+        "duration": 300,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Portfolio scrim",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "0"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "1"
+          }
+        ],
+        "id": 0,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5)"
+      },
+      {
+        "delay": 0,
+        "duration": 380,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Prompt sheet",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "transform": "translateY(104%)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "transform": "translateY(0px)"
+          }
+        ],
+        "id": 1,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1)"
+      },
+      {
+        "delay": 60,
+        "duration": 380,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Ambient radial glow",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "scale(0.86)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "scale(1)"
+          }
+        ],
+        "id": 2,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1)"
+      },
+      {
+        "delay": 120,
+        "duration": 380,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Hero mascot emblem",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(8px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(16px) scale(0.72)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "filter": "blur(0px)",
+            "offset": 0.72,
+            "opacity": "1",
+            "transform": "translateY(-3px) scale(1.04)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translateY(0px) scale(1)"
+          }
+        ],
+        "id": 3,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1)"
+      },
+      {
+        "delay": 190,
+        "duration": 360,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Orbit badge (top-left)",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(5px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px, 8px) scale(0.32) rotate(-26deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "filter": "blur(0px)",
+            "offset": 0.74,
+            "opacity": "1",
+            "transform": "translate(-76.3px, -27.6px) scale(1.07) rotate(-10deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translate(-72px, -26px) scale(1) rotate(-10deg)"
+          }
+        ],
+        "id": 4,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(1)"
+      },
+      {
+        "delay": 230,
+        "duration": 360,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Orbit badge (mid-left)",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(5px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px, 8px) scale(0.32) rotate(24deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "filter": "blur(0px)",
+            "offset": 0.74,
+            "opacity": "1",
+            "transform": "translate(-59.4px, 19.1px) scale(1.07) rotate(8deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translate(-56px, 18px) scale(1) rotate(8deg)"
+          }
+        ],
+        "id": 5,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(2)"
+      },
+      {
+        "delay": 270,
+        "duration": 360,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Orbit badge (top-right)",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(5px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px, 8px) scale(0.32) rotate(28deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "filter": "blur(0px)",
+            "offset": 0.74,
+            "opacity": "1",
+            "transform": "translate(72.1px, -23.3px) scale(1.07) rotate(12deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translate(68px, -22px) scale(1) rotate(12deg)"
+          }
+        ],
+        "id": 6,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(3)"
+      },
+      {
+        "delay": 310,
+        "duration": 360,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "linear",
+        "element": "Orbit badge (bottom-right)",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "filter": "blur(5px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translate(0px, 8px) scale(0.32) rotate(-22deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "ease-out",
+            "filter": "blur(0px)",
+            "offset": 0.74,
+            "opacity": "1",
+            "transform": "translate(61.5px, 19.1px) scale(1.07) rotate(-8deg)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translate(58px, 18px) scale(1) rotate(-8deg)"
+          }
+        ],
+        "id": 7,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(4)"
+      },
+      {
+        "delay": 240,
+        "duration": 280,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Heading blur reveal",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(8px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(10px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          }
+        ],
+        "id": 8,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > h2:nth-of-type(1)",
+        "textContent": "Turn on trading"
+      },
+      {
+        "delay": 320,
+        "duration": 280,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Subtitle blur reveal",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(7px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(8px)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translateY(0px)"
+          }
+        ],
+        "id": 9,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > p:nth-of-type(1)",
+        "textContent": "One tap, then every trade fills instantly"
+      },
+      {
+        "delay": 400,
+        "duration": 280,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "effectEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "element": "Primary pill CTA",
+        "frames": [
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(6px)",
+            "offset": 0,
+            "opacity": "0",
+            "transform": "translateY(12px) scale(0.96)"
+          },
+          {
+            "composite": "auto",
+            "easing": "linear",
+            "filter": "blur(0px)",
+            "offset": 1,
+            "opacity": "1",
+            "transform": "translateY(0px) scale(1)"
+          }
+        ],
+        "id": 10,
+        "loop": false,
+        "offset": 0,
+        "properties": [
+          "filter",
+          "opacity",
+          "transform"
+        ],
+        "pseudoElement": null,
+        "selector": "main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(2)",
+        "textContent": "Turn on trading"
+      }
+    ]
   }
 }

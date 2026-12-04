@@ -7,6 +7,8 @@ import { sheetCode } from './implementations/layout';
 import { tabsCode } from './implementations/navigation';
 import { sidebarCode } from './implementations/sidebar';
 import { glassModalCode } from './implementations/glass-modal';
+import { liftToPayCode } from './implementations/lift-to-pay';
+import { promptSheetCode } from './implementations/prompt-sheet';
 import { themeCode } from './implementations/theme';
 import { tableCode } from './implementations/table';
 import { galleryCode } from './implementations/gallery';
@@ -77,6 +79,34 @@ export type MotionBlueprint = BlueprintSeed & {
 };
 
 const featuredBlueprints: BlueprintSeed[] = [
+  {
+    title: 'Luminous prompt sheet',
+    category: 'Layout',
+    tags: 'layout sheet modal mobile bottom-sheet glow blur stagger prompt onboarding badge',
+    timing: '680ms',
+    preview: 'prompt-sheet',
+    from: 'dimmed portfolio',
+    to: 'luminous prompt sheet',
+    trigger: 'Select Trading, Alerts, or Connect X above the sheet to launch each themed prompt sheet, or tap + to replay the active prompt. Click ×, tap the scrim, or press Escape to dismiss.',
+    frames: 'Rest / Sheet rise (0–380ms): dark scrim dims the portfolio (0–300ms) as the rounded bottom sheet glides upward from 104% below with an inset top specular rim, followed by its radial ambient color aura blooming in (60–440ms). Hero pop (120–500ms): the center mascot emblem scales up from 0.72 and sharpens from 8px blur with a gentle 1.04 overshoot. Satellite burst (190–670ms): four orbiting tokens or badges fan radially outward from behind the hero on a 40ms stagger. Copy & CTA stagger (240–680ms): heading (240–520ms), subtitle (320–600ms), and full-width white pill CTA (400–680ms) rise sequentially while sharpening from soft blur into crisp focus. Dismiss (0–280ms): sheet drops cleanly off-screen as the scrim clears.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description: 'A luminous mobile prompt bottom sheet that rises over a dimmed dark portfolio with theme-specific radial lighting (violet Trading, amber Alerts, cyan Connect X), a spring-popped hero mascot, radially bursting satellite badges, and blur-to-sharp staggered typography.',
+    reference: { author: 'Akshit Verma (@AkshitVrma)', url: 'https://x.com/AkshitVrma/status/2128154731063492970' },
+  },
+  {
+    title: 'Lift to pay',
+    category: 'Interaction',
+    tags: 'interaction payment gesture drag lift aurora glow morph confirmation receipt',
+    timing: '3.1s',
+    preview: 'lift-to-pay',
+    from: 'lift gesture',
+    to: 'paid receipt',
+    trigger: 'Drag the circular arrow upward past the threshold and release to send payment, or click / press Space to trigger the lift choreography. Release early to spring back; select Done or press Escape to reset.',
+    frames: 'Rest: dark payment sheet shows JM avatar, Jordan Miller · Rent, $1,850.00, three pulsing upward chevrons, a soft white arrow button, and a faint bottom glow. Lift (drag upward): chevrons fade immediately as vertical cobalt-and-teal aurora curtains rise behind the button; crossing the threshold swaps Lift to pay to Let go to pay (releasing early springs smoothly back over 280ms). Release → Orb (0–320ms): header and aurora blur out as the white button rises to upper-center and shrinks into a glowing white core orb with a breathing halo. Sending (460–1900ms): Sending $1,850 to Jordan reveals word-by-word with blur-to-sharp fade while an electric-blue inner perimeter glow sweeps from the top edge down both sides and pools around the bottom corners. Paid (1820–3080ms): the orb expands back into a crisp white circle as a checkmark strokes in, the amount counts rapidly from $0.00 to $1,850.00 with exponential ease-out, Paid to Jordan Miller and timestamp unblur into place, and the Done pill rises at bottom.',
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    description: 'A tactile vertical lift-to-pay mobile sheet: dragging the arrow raises northern-lights aurora curtains, releasing morphs the knob into a glowing sending orb ringed by a sweeping blue edge-glow wave, and completion blooms into a checkmark and exponential count-up receipt.',
+    reference: { author: 'Charles Postiaux (@PostiauxCharles)', url: 'https://x.com/PostiauxCharles/status/2128443326667878645' },
+  },
   {
     title: 'Frosted glass sound modal',
     category: 'Layout',
@@ -235,6 +265,68 @@ function propertiesFor(preview: string) {
 }
 
 function buildBreakdown(seed: BlueprintSeed): MotionBreakdown {
+  if (seed.preview === 'prompt-sheet') return {
+    intent: seed.description,
+    phases: [seed.frames],
+    movingElements: [
+      'Portfolio dimming scrim',
+      'Floating bottom sheet container',
+      'Theme-tinted radial ambient glow',
+      'Center hero mascot emblem',
+      'Four radially orbiting satellite badges',
+      'Heading, subtitle, and white pill CTA',
+    ],
+    animatedProperties: ['transform', 'opacity', 'filter'],
+    durationRationale: '380ms gives the bottom sheet enough weight to feel grounded while keeping the hero pop (120ms delay) and orbiting satellite burst (190–310ms delays) tightly linked to the arrival. 80ms steps between title, subtitle, and CTA create a calm top-to-bottom reading wave that finishes cleanly at 680ms.',
+    easingRationale: 'A brisk ease-out curve (cubic-bezier(.22, 1, .36, 1)) decelerates the rising sheet and de-blurring copy smoothly, while a slight 1.04–1.07 midpoint scale peak gives the hero mascot and orbiting badges tactile buoyancy without rubbery bounce.',
+    implementationNotes: [
+      'Enter the sheet shell slightly ahead of its interior content so the radial ambient glow establishes the color mood before the hero emblem and copy sharpen into view.',
+      'Pair subtle upward translateY (8–12px) with filter: blur(6–8px) to blur(0) on the heading, subtitle, and primary pill CTA so each line feels like it resolves into optical focus.',
+      'Originate all four satellite badges from behind the center hero emblem and animate explicit radial translate coordinates so the burst stays crisp and deterministic across browsers.',
+      'Keep the dismissed sheet mounted with inert and pointer-events: none rather than display: none so timeline scrubbing and immediate re-entry stay layout-stable.',
+    ],
+    avoid: [
+      'Do not fire the hero, badges, title, subtitle, and CTA at the exact same timestamp—the staggered 40–80ms cadence is what makes the prompt sheet feel staged rather than abrupt.',
+      'Do not over-blur small body text above 8px or hold blur past 280ms, which can feel sluggish on repeated prompt dismissals.',
+    ],
+    reducedMotion: 'Show or hide the sheet and swap themes immediately without slide, radial burst, or blur-to-sharp transitions.',
+    accessibility: [
+      'Mark the prompt sheet with role="dialog" and an updated aria-label matching the active prompt title.',
+      'Keep the theme trigger pills labeled with aria-pressed and allow Escape, the close button, or the scrim to dismiss the sheet while returning focus to the active trigger.',
+      'Mark purely decorative mascot artwork, orbiting badges, and background portfolio rows with aria-hidden="true".',
+    ],
+  };
+  if (seed.preview === 'lift-to-pay') return {
+    intent: seed.description,
+    phases: [seed.frames],
+    movingElements: [
+      'Circular lift button → glowing orb → checkmark badge',
+      'Rising cobalt-teal aurora curtains',
+      'Word-by-word sending status line',
+      'Sweeping electric-blue perimeter edge glow wave',
+      'Checkmark SVG stroke and exponential receipt count-up',
+      'Done action pill',
+    ],
+    animatedProperties: ['transform', 'opacity', 'filter', 'stroke-dashoffset'],
+    durationRationale: 'Direct vertical dragging responds at 0ms latency with a 280ms ease-out cancel spring-back. After release, 320ms carries the knob cleanly into the top orb anchor, ~1.4s gives the word-by-word sending message and top-to-bottom perimeter light wave room to breathe, and 960ms exponential deceleration lands the count-up crisply on $1,850.00.',
+    easingRationale: 'A crisp ease-out curve (cubic-bezier(.22, 1, .36, 1)) governs drag recovery, orb travel, and element reveals, paired with an exponential ease-out curve (1 - exp(-6.2t)) for the numeric receipt count-up.',
+    implementationNotes: [
+      'Keep the lift button, glowing orb core, and final checkmark circle as one continuous hero element so scale and Y-travel never break visual continuity.',
+      'Layer three rounded inset-box-shadow waves (top, sides, bottom) inheriting the sheet border-radius so the sweeping blue perimeter light hugs the curved corners smoothly on the compositor.',
+      'Drive the live drag with pointer capture and subtle rubber-band damping past the commit threshold, while offering click/Enter/Space activation for keyboard accessibility.',
+      'Use tabular-nums on both the rest amount and counting receipt amount so digits never jitter horizontally while accelerating from $0.00 to $1,850.00.',
+    ],
+    avoid: [
+      'Do not hide future phases with display:none if timeline scrubbing or layout stability matters; keep opacity:0 with pointer-events:none and inert tabindex until active.',
+      'Do not jump instantly from drag release to completion without the orb shrink and perimeter sweep—the intermediate state communicates active payment transmission.',
+    ],
+    reducedMotion: 'Disable idle chevron motion, aurora travel, and light waves; jump directly to the confirmed $1,850.00 receipt state and move focus to Done.',
+    accessibility: [
+      'Provide a real button for the lift control so keyboard users can trigger payment via Enter or Space without pointer dragging.',
+      'Announce the confirmed receipt through an aria-live="polite" status region and move focus between Done and the lift control on reset.',
+      'Support Escape to dismiss the paid receipt and return cleanly to the initial state.',
+    ],
+  };
   if (seed.preview === 'glass-modal') return {
     intent: seed.description,
     phases: [seed.frames],
@@ -530,6 +622,8 @@ export function PlusClose() {
 const patternImplementations: Partial<
   Record<string, (seed: BlueprintSeed) => Record<CodeTarget, string>>
 > = {
+  'Luminous prompt sheet': promptSheetCode,
+  'Lift to pay': liftToPayCode,
   'Frosted glass sound modal': glassModalCode,
   'Sidebar active state': sidebarCode,
   'Table column collapse': tableCode,

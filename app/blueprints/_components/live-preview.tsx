@@ -8,6 +8,8 @@ import { specimenFitScale } from '../../../lib/preview-document';
 
 
 const hints: Record<string, string> = {
+  'prompt-sheet': 'Choose Trading, Alerts, or Connect X to launch each themed prompt sheet with its orbital badges and blur-to-sharp reveal. Press ×, click the scrim, or press Escape to dismiss.',
+  'lift-to-pay': 'Drag the arrow upward past the threshold and let go to pay, or release early to spring back. Click or press Space to preview the full lift sequence; choose Done or Escape to reset.',
   'glass-modal': 'Close the frosted modal or press Escape to collapse it into the floating pill; click the pill to bring it back. Switch tracks or drag the sliders inside.',
   sidebar: 'Hover or focus a topic to preview its active state. Click to select; Up, Down, Home, and End move keyboard focus.',
   table: 'Drag the right edge or use Narrow table to tuck values beside each title. Arrow keys resize the focused handle; status headings collapse their groups.',

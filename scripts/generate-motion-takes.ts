@@ -83,6 +83,10 @@ async function record({
           bubbles: true,
         }),
       );
+    } else if (slug === "luminous-prompt-sheet") {
+      click('.yps-pill[data-sheet="trading"]');
+    } else if (slug === "lift-to-pay") {
+      click(".ltp-knob");
     } else if (slug === "frosted-glass-sound-modal") {
       click(".glass-close");
     } else if (slug === "sidebar-active-state") {
@@ -229,6 +233,35 @@ async function record({
         "demo-tab-indicator": "Selection indicator",
         "headline-track": "Headline",
         "hold-meter": "Hold progress",
+        "yps-scrim": "Portfolio scrim",
+        "yps-sheet": "Prompt sheet",
+        "yps-aura": "Ambient radial glow",
+        "yps-hero": "Hero mascot emblem",
+        "yps-sat-1": "Orbit badge (top-left)",
+        "yps-sat-2": "Orbit badge (mid-left)",
+        "yps-sat-3": "Orbit badge (top-right)",
+        "yps-sat-4": "Orbit badge (bottom-right)",
+        "yps-title": "Heading blur reveal",
+        "yps-sub": "Subtitle blur reveal",
+        "yps-cta": "Primary pill CTA",
+        "ltp-knob": "Lift knob → orb → check",
+        "ltp-aurora": "Rising aurora",
+        "ltp-rest-header": "Rest amount header",
+        "ltp-chevrons": "Lift chevrons",
+        "ltp-arrow": "Arrow icon",
+        "ltp-orb-halo": "Orb halo glow",
+        "ltp-hint-lift": "Lift hint",
+        "ltp-hint-release": "Release hint",
+        "ltp-word": "Sending word",
+        "ltp-sending-sub": "Sending subtitle",
+        "ltp-wave-top": "Edge glow (top)",
+        "ltp-wave-sides": "Edge glow (sides)",
+        "ltp-wave-bottom": "Edge glow (bottom)",
+        "ltp-check-path": "Checkmark stroke",
+        "ltp-paid-amount": "Receipt amount",
+        "ltp-paid-to": "Recipient receipt",
+        "ltp-paid-date": "Timestamp",
+        "ltp-done": "Done pill",
       };
       tracks.push({
         id: tracks.length,
